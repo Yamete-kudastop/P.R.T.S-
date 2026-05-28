@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — P.R.T.S. Cybersécurité</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/service.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .about-page{background:#080814;}
+
+    /* HERO */
+    .ap-hero{padding:140px 40px 80px;background:#080814;position:relative;overflow:hidden;}
+    .ap-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(55,48,163,.22) 0%,transparent 70%);pointer-events:none;}
+    .ap-hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:2;}
+    .ap-breadcrumb{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#555;margin-bottom:32px;}
+    .ap-breadcrumb a{color:#818cf8;transition:color .2s;}.ap-breadcrumb a:hover{color:#fff;}
+    .ap-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;color:#fff;line-height:1.08;margin-bottom:24px;}
+    .ap-hero h1 em{font-style:italic;color:#a78bfa;}
+    .ap-hero p{font-size:1.05rem;line-height:1.8;color:#9090b0;max-width:680px;}
+
+    /* VISION */
+    .ap-vision{background:#0a0a18;padding:80px 40px;}
+    .ap-vision-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .av-text{display:flex;flex-direction:column;gap:20px;}
+    .av-text h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:#fff;line-height:1.2;}
+    .av-text h2 em{font-style:italic;color:#a78bfa;}
+    .av-text p{font-size:.95rem;line-height:1.8;color:#9090b0;}
+    .av-pillars{display:flex;flex-direction:column;gap:16px;}
+    .av-pillar{display:flex;align-items:flex-start;gap:16px;background:#12122e;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;}
+    .av-pillar-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .av-pillar h4{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:4px;}
+    .av-pillar p{font-size:.82rem;line-height:1.6;color:#9090b0;}
+
+    /* TIMELINE */
+    .ap-timeline{background:#080814;padding:80px 40px;}
+    .ap-timeline-inner{max-width:800px;margin:0 auto;}
+    .timeline{display:flex;flex-direction:column;gap:0;position:relative;}
+    .timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#3730a3,#6d28d9,transparent);}
+    .tl-item{display:flex;gap:32px;padding-bottom:40px;position:relative;}
+    .tl-dot{width:40px;height:40px;border-radius:50%;background:#12122e;border:2px solid #3730a3;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;}
+    .tl-dot span{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;color:#818cf8;}
+    .tl-content{padding-top:8px;flex:1;}
+    .tl-year{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#818cf8;margin-bottom:6px;}
+    .tl-content h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px;}
+    .tl-content p{font-size:.85rem;line-height:1.7;color:#9090b0;}
+
+    /* TEAM */
+    .ap-team{background:#0a0a18;padding:80px 40px;}
+    .ap-team-inner{max-width:1100px;margin:0 auto;}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:56px;}
+    .team-card{background:#12122e;border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,border-color .3s;}
+    .team-card:hover{transform:translateY(-5px);border-color:rgba(129,140,248,.2);}
+    .tc-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;}
+    .tc-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;}
+    .tc-role{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#818cf8;}
+    .tc-bio{font-size:.85rem;line-height:1.65;color:#9090b0;}
+    .tc-tags{display:flex;flex-wrap:wrap;gap:8px;}
+    .tc-tag{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#818cf8;background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.15);padding:3px 10px;border-radius:50px;}
+
+    /* CERTIFICATIONS */
+    .ap-certs{background:#080814;padding:80px 40px;}
+    .ap-certs-inner{max-width:1100px;margin:0 auto;}
+    .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:56px;}
+    .cert-card{background:#12122e;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;transition:border-color .25s,transform .25s;}
+    .cert-card:hover{border-color:rgba(129,140,248,.25);transform:translateY(-4px);}
+    .cert-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;}
+    .cert-name{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:#fff;}
+    .cert-desc{font-size:.75rem;line-height:1.5;color:#555;}
+
+    /* VALUES */
+    .ap-values{background:#0a0a18;padding:80px 40px;}
+    .ap-values-inner{max-width:1100px;margin:0 auto;}
+    .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:56px;}
+    .value-card{background:#12122e;border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;}
+    .value-num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:#1e1e40;line-height:1;}
+    .value-card h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff;}
+    .value-card p{font-size:.83rem;line-height:1.65;color:#9090b0;}
+
+    /* CTA */
+    .ap-cta{background:linear-gradient(180deg,#080814,#0f0f2e);border-top:1px solid rgba(255,255,255,.05);padding:100px 40px;text-align:center;}
+    .ap-cta-inner{max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;}
+    .ap-cta h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:#fff;}
+    .ap-cta h2 em{font-style:italic;color:#a78bfa;}
+    .ap-cta p{font-size:1rem;color:#9090b0;line-height:1.7;}
+    .ap-cta-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+
+    .section-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#818cf8;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.2);padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+    .section-title-left{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:12px;}
+    .section-title-left em{font-style:italic;color:#a78bfa;}
+
+    @media(max-width:900px){.ap-vision-inner{grid-template-columns:1fr;gap:48px;}.ap-hero,.ap-vision,.ap-timeline,.ap-team,.ap-certs,.ap-values{padding:60px 24px;}}
+  </style>
+</head>
+<body class="about-page">
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="../index.html#services">Services</a>
+      <a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="ap-hero">
+    <div class="ap-hero-bg"></div>
+    <div class="ap-hero-inner">
+      <div class="ap-breadcrumb"><a href="../index.html">P.R.T.S.</a><span>/</span><span style="color:#a78bfa">À propos</span></div>
+      <h1>Nous protégeons ce que<br><em>vous avez mis des années à construire.</em></h1>
+      <p>P.R.T.S. est née d'un constat simple : les PME, les associations et les professionnels de santé sont autant ciblés que les grandes entreprises — mais sans les ressources pour se défendre. Nous changeons ça.</p>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section class="ap-vision">
+    <div class="ap-vision-inner">
+      <div class="av-text">
+        <span class="section-tag">Notre vision</span>
+        <h2>La cybersécurité<br><em>accessible à tous.</em></h2>
+        <p>Trop longtemps, la sécurité informatique de haut niveau était réservée aux grandes entreprises avec des budgets DSI conséquents. P.R.T.S. casse ce modèle en apportant une expertise de niveau entreprise à des structures qui n'ont ni le temps ni les moyens d'avoir un RSSI à plein temps.</p>
+        <p>Notre approche est pragmatique : on comprend votre métier avant de toucher à vos systèmes. Chaque recommandation est adaptée à votre réalité opérationnelle et à votre budget — pas à un catalogue standard.</p>
+      </div>
+      <div class="av-pillars">
+        <div class="av-pillar">
+          <div class="av-pillar-icon" style="background:rgba(55,48,163,.15);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div><h4>Comprendre les risques</h4><p>Avant toute action technique, on cartographie votre surface d'attaque réelle et vos actifs critiques.</p></div>
+        </div>
+        <div class="av-pillar">
+          <div class="av-pillar-icon" style="background:rgba(14,165,233,.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div><h4>Former les utilisateurs</h4><p>La technologie ne suffit pas. On renforce le maillon humain avec des formations concrètes et mesurables.</p></div>
+        </div>
+        <div class="av-pillar">
+          <div class="av-pillar-icon" style="background:rgba(52,211,153,.1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div><h4>Déployer des solutions concrètes</h4><p>Des outils adaptés à votre niveau de maturité, pas des usines à gaz surdimensionnées.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="ap-timeline">
+    <div class="ap-timeline-inner">
+      <span class="section-tag">Notre histoire</span>
+      <h2 class="section-title-left" style="margin-bottom:48px;">De l'idée à<br><em>la réalité.</em></h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"><span>2019</span></div>
+          <div class="tl-content">
+            <div class="tl-year">2019 — Fondation</div>
+            <h3>Naissance de P.R.T.S.</h3>
+            <p>Fondée par des professionnels issus des services de l'État et du secteur privé, P.R.T.S. démarre avec une conviction : la cybersécurité doit être accessible à toutes les structures, pas seulement aux grandes entreprises.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>2020</span></div>
+          <div class="tl-content">
+            <div class="tl-year">2020 — Premières missions</div>
+            <h3>Premier pentest, premiers résultats</h3>
+            <p>Nos premiers clients : une PME industrielle et un cabinet médical. Dans les deux cas, des vulnérabilités critiques sont trouvées et corrigées. La méthode P.R.T.S. est validée sur le terrain.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>2022</span></div>
+          <div class="tl-content">
+            <div class="tl-year">2022 — Développement</div>
+            <h3>Lancement des formations et de SWM</h3>
+            <p>Face à la montée du phishing post-COVID, P.R.T.S. développe ses programmes de sensibilisation et lance la première version du Squid Whitelist Manager, né d'un besoin client réel.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>2024</span></div>
+          <div class="tl-content">
+            <div class="tl-year">2024 — Reconnaissance</div>
+            <h3>Référencement ANSSI & conformité NIS2</h3>
+            <p>P.R.T.S. est référencée comme prestataire de confiance. Avec l'entrée en vigueur de NIS2, la demande d'audits de conformité explose. L'équipe double ses capacités d'intervention.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>2025</span></div>
+          <div class="tl-content">
+            <div class="tl-year">2025 — Aujourd'hui</div>
+            <h3>150+ clients, 0 regret</h3>
+            <p>Plus de 150 missions réalisées dans 12 secteurs d'activité. 98% de satisfaction client. Et une conviction intacte : chaque structure mérite une cybersécurité à la hauteur de sa valeur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="ap-team">
+    <div class="ap-team-inner">
+      <span class="section-tag">L'équipe</span>
+      <h2 class="section-title-left">Des experts,<br><em>pas des commerciaux.</em></h2>
+      <p style="color:#9090b0;font-size:.95rem;line-height:1.7;max-width:560px;margin-top:8px;">Chaque membre de l'équipe P.R.T.S. vient du terrain. Anciens de la DGSI, de la gendarmerie nationale, de l'industrie ou de la recherche — tous partagent la même exigence.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#3730a3,#6d28d9)">AL</div>
+          <div>
+            <div class="tc-name">Alexandre L.</div>
+            <div class="tc-role">Fondateur & Directeur technique</div>
+          </div>
+          <p class="tc-bio">15 ans d'expérience en sécurité offensive et défensive. Ex-analyste SOC pour un opérateur d'importance vitale. Certifié OSCP, CEH et ISO 27001 Lead Auditor.</p>
+          <div class="tc-tags"><span class="tc-tag">Pentest</span><span class="tc-tag">Red Team</span><span class="tc-tag">SIEM</span></div>
+        </div>
+        <div class="team-card">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">MC</div>
+          <div>
+            <div class="tc-name">Marie C.</div>
+            <div class="tc-role">Responsable conformité & RGPD</div>
+          </div>
+          <p class="tc-bio">Juriste spécialisée en droit du numérique, 8 ans en cabinet de conseil réglementaire. DPO certifiée CNIL. Référente NIS2 pour les secteurs santé et collectivités.</p>
+          <div class="tc-tags"><span class="tc-tag">RGPD</span><span class="tc-tag">NIS2</span><span class="tc-tag">DPO</span></div>
+        </div>
+        <div class="team-card">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#dc2626,#f87171)">TR</div>
+          <div>
+            <div class="tc-name">Thomas R.</div>
+            <div class="tc-role">Expert réponse aux incidents</div>
+          </div>
+          <p class="tc-bio">Ancien analyste forensique à la gendarmerie nationale. Spécialiste de la réponse aux incidents ransomware et de l'investigation numérique. GCFE, GCFA.</p>
+          <div class="tc-tags"><span class="tc-tag">Forensics</span><span class="tc-tag">IR</span><span class="tc-tag">Malware</span></div>
+        </div>
+        <div class="team-card">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">SB</div>
+          <div>
+            <div class="tc-name">Sophie B.</div>
+            <div class="tc-role">Formatrice & vCISO</div>
+          </div>
+          <p class="tc-bio">10 ans en DSI d'un groupe industriel de 3 000 personnes. Spécialisée dans la construction de programmes de sensibilisation et l'accompagnement des directions.</p>
+          <div class="tc-tags"><span class="tc-tag">Formation</span><span class="tc-tag">vCISO</span><span class="tc-tag">GRC</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="ap-certs">
+    <div class="ap-certs-inner">
+      <span class="section-tag">Certifications & Partenaires</span>
+      <h2 class="section-title-left">Des accréditations<br><em>qui comptent.</em></h2>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(14,165,233,.1);">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(14,165,233,.1)"/>
+              <path d="M20 8l10 5v10c0 5.5-10 10-10 10S10 28.5 10 23V13l10-5z" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M15 20l3 3 7-7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">ANSSI</div>
+          <div class="cert-desc">Prestataire référencé qualification PASSI</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(52,211,153,.1);">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(52,211,153,.1)"/>
+              <rect x="8" y="12" width="24" height="16" rx="3" stroke="#34d399" stroke-width="1.5"/>
+              <path d="M14 20h12M14 24h8" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">ISO 27001</div>
+          <div class="cert-desc">Système de management de la sécurité de l'information</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(129,140,248,.1);">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(129,140,248,.1)"/>
+              <circle cx="20" cy="20" r="10" stroke="#818cf8" stroke-width="1.5"/>
+              <path d="M20 14v6l4 4" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">OSCP</div>
+          <div class="cert-desc">Offensive Security Certified Professional</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(251,191,36,.1);">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(251,191,36,.1)"/>
+              <path d="M20 10l2.9 8.9H32l-7.4 5.4 2.8 8.7L20 27.6l-7.4 5.4 2.8-8.7L8 19h9.1z" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">CEH</div>
+          <div class="cert-desc">Certified Ethical Hacker — EC-Council</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(220,38,38,.1);">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(220,38,38,.1)"/>
+              <path d="M12 20a8 8 0 1016 0 8 8 0 00-16 0z" stroke="#f87171" stroke-width="1.5"/>
+              <path d="M20 16v4l3 3" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">GCFE / GCFA</div>
+          <div class="cert-desc">GIAC Certified Forensic Examiner / Analyst</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(167,139,250,.1);">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(167,139,250,.1)"/>
+              <path d="M16 12h8M12 20h16M16 28h8" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="12" stroke="#a78bfa" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="cert-name">DPO Certifié</div>
+          <div class="cert-desc">Data Protection Officer — CNIL agréé</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="ap-values">
+    <div class="ap-values-inner">
+      <span class="section-tag">Nos valeurs</span>
+      <h2 class="section-title-left">Ce qui nous<br><em>guide chaque jour.</em></h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-num">01</div>
+          <h4>Honnêteté technique</h4>
+          <p>On ne vend pas ce dont vous n'avez pas besoin. Si votre niveau de risque ne justifie pas une solution, on vous le dit clairement.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">02</div>
+          <h4>Responsabilité totale</h4>
+          <p>Nos recommandations engagent notre réputation. On assume les erreurs, on corrige, on améliore. Pas d'excuses.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">03</div>
+          <h4>Accessibilité réelle</h4>
+          <p>Pas de jargon inutile. Chaque rapport, chaque recommandation, chaque formation est pensée pour être comprise par des non-experts.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">04</div>
+          <h4>Réactivité opérationnelle</h4>
+          <p>Une cyberattaque n'attend pas les horaires de bureau. Notre astreinte est réelle, pas un répondeur automatique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="ap-cta">
+    <div class="ap-cta-inner">
+      <h2>Travaillons<br><em>ensemble.</em></h2>
+      <p>Une question, un projet, une urgence — notre équipe répond dans les 24h. Audit gratuit sur demande.</p>
+      <div class="ap-cta-btns">
+        <a href="contact.html" class="btn btn-primary">
+          <span>Nous contacter</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tarifs.html" class="btn btn-ghost">Voir les tarifs</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher,<br>Traquer et Sécuriser</p></div>
+      <div class="footer-links">
+        <a href="../index.html#services">Services</a><a href="tarifs.html">Tarifs</a>
+        <a href="blog.html">Blog</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

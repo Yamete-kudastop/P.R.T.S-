@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentions Légales & RGPD — P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .legal-page{padding:120px 24px 80px;background:#080814;min-height:100vh;}
+    .legal-inner{max-width:800px;margin:0 auto;}
+    .legal-tabs{display:flex;gap:8px;margin-bottom:48px;background:#12122e;border-radius:12px;padding:6px;}
+    .lt-btn{flex:1;padding:10px;border:none;background:transparent;color:#9090b0;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;border-radius:8px;cursor:pointer;transition:all .25s;}
+    .lt-btn.active{background:#3730a3;color:#fff;}
+    .legal-section{display:none;}
+    .legal-section.active{display:block;}
+    h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:8px;}
+    .legal-date{font-size:.78rem;color:#555;margin-bottom:40px;}
+    h2{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin:32px 0 12px;padding-top:32px;border-top:1px solid rgba(255,255,255,.05);}
+    h2:first-of-type{border-top:none;padding-top:0;}
+    p,li{font-size:.9rem;line-height:1.85;color:#9090b0;}
+    ul,ol{padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+    strong{color:rgba(255,255,255,.8);}
+    .legal-card{background:#12122e;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:20px 24px;margin:16px 0;}
+    .legal-card p{margin:0;}
+    a{color:#818cf8;text-decoration:underline;}
+    .legal-highlight{background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.2);border-radius:10px;padding:16px 20px;margin:16px 0;font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.7;}
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="legal-page">
+    <div class="legal-inner">
+      <div class="legal-tabs">
+        <button class="lt-btn active" onclick="showTab('mentions',this)">Mentions légales</button>
+        <button class="lt-btn" onclick="showTab('rgpd',this)">Politique RGPD</button>
+        <button class="lt-btn" onclick="showTab('cgv',this)">CGV</button>
+        <button class="lt-btn" onclick="showTab('cookies',this)">Cookies</button>
+      </div>
+
+      <!-- MENTIONS LÉGALES -->
+      <div class="legal-section active" id="tab-mentions">
+        <h1>Mentions légales</h1>
+        <p class="legal-date">Dernière mise à jour : 1er janvier 2025</p>
+
+        <h2>Éditeur du site</h2>
+        <div class="legal-card">
+          <p><strong>P.R.T.S.</strong> — Protect, Research, Track, Secure<br/>
+          Micro-entreprise<br/>
+          SIRET : XXX XXX XXX 00000<br/>
+          Code APE : 6209Z — Autres activités informatiques<br/>
+          Siège social : [Adresse], France<br/>
+          Email : <a href="mailto:contact@prts-cyber.fr">contact@prts-cyber.fr</a><br/>
+          Téléphone : +33 (0)6 XX XX XX XX</p>
+        </div>
+
+        <h2>Directeur de la publication</h2>
+        <p>Alexandre L., Fondateur et Directeur technique de P.R.T.S.</p>
+
+        <h2>Hébergement</h2>
+        <div class="legal-card">
+          <p><strong>Hébergeur :</strong> À compléter selon votre hébergeur (OVH, Netlify, Vercel, etc.)<br/>
+          Adresse : [Adresse hébergeur]<br/>
+          Téléphone : [Téléphone hébergeur]</p>
+        </div>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>L'ensemble du contenu de ce site (textes, graphiques, logos, outils, code source) est la propriété exclusive de P.R.T.S. et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
+        <p>Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite sans autorisation écrite préalable de P.R.T.S.</p>
+
+        <h2>Limitation de responsabilité</h2>
+        <p>Les informations contenues sur ce site sont aussi précises que possible et mises à jour régulièrement. Cependant, P.R.T.S. ne peut garantir l'exactitude, la complétude et l'actualité des informations diffusées, en particulier les données de cybersécurité qui évoluent rapidement.</p>
+        <p>P.R.T.S. décline toute responsabilité pour tout dommage résultant de l'utilisation de ce site ou de l'incapacité à l'utiliser.</p>
+
+        <h2>Droit applicable et juridiction</h2>
+        <p>Le présent site et ses mentions légales sont soumis au droit français. En cas de litige et à défaut de résolution amiable, les tribunaux français seront seuls compétents.</p>
+      </div>
+
+      <!-- RGPD -->
+      <div class="legal-section" id="tab-rgpd">
+        <h1>Politique de protection des données</h1>
+        <p class="legal-date">Dernière mise à jour : 1er janvier 2025 — Conforme au RGPD (UE) 2016/679</p>
+
+        <div class="legal-highlight">P.R.T.S. est une entreprise de cybersécurité. La protection de vos données personnelles est au cœur de nos valeurs. Nous collectons le strict minimum nécessaire et ne vendons jamais vos données.</div>
+
+        <h2>Responsable du traitement</h2>
+        <p><strong>P.R.T.S.</strong> — contact@prts-cyber.fr — +33 (0)6 XX XX XX XX</p>
+
+        <h2>Données collectées et finalités</h2>
+        <ul>
+          <li><strong>Formulaire de contact</strong> — Nom, email, téléphone, message. Finalité : répondre à votre demande. Base légale : intérêt légitime / consentement. Durée : 3 ans.</li>
+          <li><strong>Quiz de maturité</strong> — Réponses anonymes (aucun compte, aucun email requis). Aucune donnée personnelle collectée.</li>
+          <li><strong>Outils gratuits</strong> — Calculateur, générateur de mot de passe. Traitement 100% local dans votre navigateur. Aucune donnée transmise à nos serveurs.</li>
+          <li><strong>Cookies analytiques</strong> — Si vous acceptez, données de navigation anonymisées (Google Analytics / Matomo). Voir notre politique cookies.</li>
+        </ul>
+
+        <h2>Vos droits</h2>
+        <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+        <ul>
+          <li><strong>Droit d'accès</strong> — Obtenir une copie de vos données</li>
+          <li><strong>Droit de rectification</strong> — Corriger des données inexactes</li>
+          <li><strong>Droit à l'effacement</strong> — Demander la suppression de vos données</li>
+          <li><strong>Droit à la portabilité</strong> — Recevoir vos données dans un format structuré</li>
+          <li><strong>Droit d'opposition</strong> — Vous opposer à certains traitements</li>
+          <li><strong>Droit à la limitation</strong> — Limiter l'utilisation de vos données</li>
+        </ul>
+        <p>Pour exercer vos droits : <a href="mailto:dpo@prts-cyber.fr">dpo@prts-cyber.fr</a>. Réponse sous 30 jours. En cas de réclamation non résolue : <a href="https://www.cnil.fr" target="_blank">cnil.fr</a>.</p>
+
+        <h2>Sécurité des données</h2>
+        <p>P.R.T.S. met en œuvre les mesures techniques et organisationnelles appropriées pour protéger vos données : chiffrement TLS en transit, accès restreint, journalisation des accès, évaluations de sécurité régulières.</p>
+
+        <h2>Transferts hors UE</h2>
+        <p>Vos données sont hébergées en Union Européenne. En cas de transfert hors UE (ex: outils tiers), nous nous assurons que des garanties appropriées sont en place (clauses contractuelles types, Privacy Shield successeur).</p>
+
+        <h2>Notification de violation</h2>
+        <p>En cas de violation de données susceptible d'engendrer un risque pour vos droits et libertés, P.R.T.S. s'engage à notifier la CNIL dans les 72 heures et à vous informer dans les meilleurs délais.</p>
+      </div>
+
+      <!-- CGV -->
+      <div class="legal-section" id="tab-cgv">
+        <h1>Conditions Générales de Vente</h1>
+        <p class="legal-date">Dernière mise à jour : 1er janvier 2025</p>
+
+        <h2>Article 1 — Objet</h2>
+        <p>Les présentes CGV régissent les relations contractuelles entre P.R.T.S. (le "Prestataire") et tout client (le "Client") ayant commandé une prestation de cybersécurité.</p>
+
+        <h2>Article 2 — Prestations</h2>
+        <p>P.R.T.S. propose des prestations de :</p>
+        <ul>
+          <li>Audit de sécurité et tests d'intrusion (pentest)</li>
+          <li>Réponse aux incidents de sécurité</li>
+          <li>Formation et sensibilisation à la cybersécurité</li>
+          <li>Conseil en conformité RGPD / NIS2</li>
+          <li>Déploiement et maintenance de solutions de sécurité</li>
+        </ul>
+
+        <h2>Article 3 — Devis et commande</h2>
+        <p>Toute prestation fait l'objet d'un devis écrit préalable. Le bon de commande ou l'acceptation du devis par le Client vaut acceptation des présentes CGV. Les tarifs sont exprimés HT. TVA applicable selon la réglementation en vigueur.</p>
+
+        <h2>Article 4 — Modalités de paiement</h2>
+        <ul>
+          <li>Acompte de 50% à la commande pour les missions > 500€</li>
+          <li>Solde à la livraison ou selon échéancier convenu</li>
+          <li>Paiement par virement bancaire ou chèque</li>
+          <li>Délai de paiement : 30 jours date de facture (art. L441-10 C. com.)</li>
+          <li>Pénalités de retard : taux BCE + 10 points</li>
+        </ul>
+
+        <h2>Article 5 — Confidentialité</h2>
+        <p>P.R.T.S. s'engage à maintenir confidentielles toutes les informations obtenues lors des missions. Un accord de confidentialité (NDA) peut être signé à la demande du Client. Cette obligation survit à la fin du contrat pendant 5 ans.</p>
+
+        <h2>Article 6 — Responsabilité</h2>
+        <p>La responsabilité de P.R.T.S. est limitée au montant de la prestation facturée. P.R.T.S. ne saurait être tenu responsable des dommages indirects (perte de chiffre d'affaires, atteinte à l'image). Le Client s'engage à fournir des informations exactes et à obtenir les autorisations nécessaires pour les tests réalisés sur ses systèmes.</p>
+
+        <h2>Article 7 — Autorisation de test</h2>
+        <div class="legal-highlight">⚠ Important : Toute prestation de type pentest ou test d'intrusion nécessite une autorisation écrite explicite du Client sur les systèmes testés. P.R.T.S. ne réalise aucun test sans cette autorisation. Toute utilisation frauduleuse engage la seule responsabilité du Client.</div>
+
+        <h2>Article 8 — Résiliation</h2>
+        <p>En cas de manquement grave d'une partie à ses obligations, l'autre partie peut résilier le contrat après mise en demeure restée sans effet pendant 15 jours. Les prestations réalisées restent dues.</p>
+
+        <h2>Article 9 — Droit applicable</h2>
+        <p>Les présentes CGV sont soumises au droit français. En cas de litige, les parties s'engagent à chercher une solution amiable avant toute action judiciaire. À défaut, le Tribunal de Commerce de [Ville] sera compétent.</p>
+      </div>
+
+      <!-- COOKIES -->
+      <div class="legal-section" id="tab-cookies">
+        <h1>Politique Cookies</h1>
+        <p class="legal-date">Dernière mise à jour : 1er janvier 2025</p>
+
+        <h2>Qu'est-ce qu'un cookie ?</h2>
+        <p>Un cookie est un petit fichier texte déposé sur votre appareil lors de votre visite sur un site web. Il permet de mémoriser vos préférences et d'analyser votre navigation.</p>
+
+        <h2>Cookies utilisés par P.R.T.S.</h2>
+        <div class="legal-card">
+          <p><strong>Cookies strictement nécessaires</strong> — Toujours actifs</p>
+          <ul>
+            <li>prts_theme : mémorise votre choix de thème (clair/sombre)</li>
+            <li>prts_cookie_consent : mémorise votre consentement aux cookies</li>
+          </ul>
+        </div>
+        <div class="legal-card">
+          <p><strong>Cookies analytiques</strong> — Avec votre consentement</p>
+          <ul>
+            <li>Statistiques de visites anonymisées (pages visitées, durée)</li>
+            <li>Aucune donnée personnelle identifiable collectée</li>
+            <li>Données hébergées en UE</li>
+          </ul>
+        </div>
+
+        <h2>Cookies tiers</h2>
+        <p>P.R.T.S. n'intègre pas de cookies publicitaires ou de tracking tiers (Facebook Pixel, Google Ads, etc.). Les polices Google Fonts sont chargées depuis Google — consultez la politique de Google concernant les données collectées.</p>
+
+        <h2>Gérer vos cookies</h2>
+        <p>Vous pouvez modifier vos préférences à tout moment en cliquant sur le bouton "Gérer les cookies" en bas de page, ou via les paramètres de votre navigateur :</p>
+        <ul>
+          <li><a href="https://support.google.com/chrome/answer/95647" target="_blank">Chrome</a></li>
+          <li><a href="https://support.mozilla.org/fr/kb/activer-desactiver-cookies" target="_blank">Firefox</a></li>
+          <li><a href="https://support.apple.com/fr-fr/guide/safari/sfri11471/mac" target="_blank">Safari</a></li>
+          <li><a href="https://support.microsoft.com/fr-fr/microsoft-edge/supprimer-les-cookies-dans-microsoft-edge" target="_blank">Edge</a></li>
+        </ul>
+        <p>Le refus des cookies analytiques n'affecte pas votre navigation sur le site.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriser</p></div>
+      <div class="footer-links">
+        <a href="../index.html">Accueil</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a>
+      </div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.legal-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.lt-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-'+id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

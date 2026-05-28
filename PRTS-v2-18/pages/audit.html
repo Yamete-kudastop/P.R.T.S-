@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technologie & Audit | P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/service.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .reveal{opacity:0;transform:translateY(20px);}
+  </style>
+</head>
+<body class="service-page">
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li><li><a href="../index.html#services">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Nous contacter</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="../index.html#services">Services</a><a href="contact.html">Nous contacter</a>
+    </div>
+  </nav>
+
+  <section class="svc-hero" style="--hero-color:#0ea5e9; --hero-glow:rgba(14,165,233,0.2);">
+    <div class="svc-hero-bg" style="background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(14,165,233,0.18) 0%,transparent 70%)"></div>
+    <div class="svc-hero-content">
+      <div class="svc-breadcrumb">
+        <a href="../index.html">P.R.T.S.</a><span>/</span><a href="../index.html#services">Services</a><span>/</span>
+        <span class="active">Technologie & Audit</span>
+      </div>
+      <div class="svc-icon-big" style="background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.3);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" width="36" height="36"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h1 class="svc-title">Technologie &<br><em style="color:#38bdf8">Audit</em></h1>
+      <p class="svc-subtitle">Nous pensons comme les attaquants pour trouver vos failles avant eux. Nos experts certifiés conduisent des tests d'intrusion, des audits de code et des évaluations de conformité pour vous donner une image fidèle de votre niveau de sécurité réel.</p>
+      <div class="svc-hero-tags" style="--tag-color:#0ea5e9;--tag-bg:rgba(14,165,233,0.1);--tag-border:rgba(14,165,233,0.25);--tag-text:#7dd3fc;">
+        <span>Pentest</span><span>Red Team</span><span>Audit RGPD</span><span>NIS2</span><span>Revue de code</span><span>OSINT</span><span>Rapport CVSS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-solutions">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag" style="color:#38bdf8;background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.2);">Nos prestations d'audit</span>
+        <h2 class="section-title">Tester, mesurer,<br><em>corriger.</em></h2>
+      </div>
+
+      <!-- Pentest -->
+      <div class="svc-solution-block reveal">
+        <div class="sol-text">
+          <div class="sol-num" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">01</div>
+          <h3>Tests d'intrusion (Pentest)</h3>
+          <p>Un pentest simule une attaque réelle sur votre infrastructure. Nos experts certifiés (OSCP, CEH) tentent de compromettre vos systèmes par les mêmes méthodes qu'un attaquant — sans les conséquences.</p>
+          <ul class="sol-list">
+            <li>Pentest externe (périmètre Internet)</li>
+            <li>Pentest interne (réseau LAN, post-intrusion)</li>
+            <li>Test d'application web (OWASP Top 10)</li>
+            <li>Pentest infrastructure cloud (AWS, Azure, GCP)</li>
+            <li>Rapport CVSS v3 avec criticité et remédiation priorisée</li>
+          </ul>
+          <div class="sol-brands"><span>Kali Linux</span><span>Metasploit</span><span>Burp Suite Pro</span><span>Nessus</span></div>
+        </div>
+        <div class="sol-visual">
+          <div class="mock-browser">
+            <div class="mock-bar"><div class="mock-dots"><span></span><span></span><span></span></div><div class="mock-url">pentest-report / vulnerabilities</div></div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" width="100%">
+                <rect width="480" height="300" fill="#080814"/>
+                <rect width="480" height="38" fill="#0d0d22"/>
+                <text x="16" y="24" font-size="10" fill="#fff" font-weight="bold">Rapport Pentest — Vulnérabilités identifiées</text>
+                <text x="16" y="34" font-size="7" fill="#555">Client : Entreprise XYZ · Date : Mars 2025 · Durée : 5 jours</text>
+                <!-- Summary -->
+                <rect x="12" y="48" width="96" height="48" rx="6" fill="#200a0a" stroke="#dc2626" stroke-width="1"/>
+                <text x="60" y="63" font-size="7" fill="#f87171" text-anchor="middle">Critiques</text>
+                <text x="60" y="82" font-size="22" fill="#f87171" font-weight="bold" text-anchor="middle">3</text>
+                <rect x="118" y="48" width="96" height="48" rx="6" fill="#1c1200" stroke="#d97706" stroke-width="1"/>
+                <text x="166" y="63" font-size="7" fill="#fbbf24" text-anchor="middle">Élevées</text>
+                <text x="166" y="82" font-size="22" fill="#fbbf24" font-weight="bold" text-anchor="middle">7</text>
+                <rect x="224" y="48" width="96" height="48" rx="6" fill="#12122e" stroke="#818cf8" stroke-width="1"/>
+                <text x="272" y="63" font-size="7" fill="#818cf8" text-anchor="middle">Moyennes</text>
+                <text x="272" y="82" font-size="22" fill="#818cf8" font-weight="bold" text-anchor="middle">12</text>
+                <rect x="330" y="48" width="96" height="48" rx="6" fill="#12122e" stroke="#555" stroke-width="1"/>
+                <text x="378" y="63" font-size="7" fill="#555" text-anchor="middle">Faibles</text>
+                <text x="378" y="82" font-size="22" fill="#555" font-weight="bold" text-anchor="middle">8</text>
+                <!-- Score -->
+                <rect x="434" y="48" width="36" height="48" rx="6" fill="#7c2d12"/>
+                <text x="452" y="66" font-size="7" fill="#fca5a5" text-anchor="middle">Score</text>
+                <text x="452" y="82" font-size="14" fill="#f87171" font-weight="bold" text-anchor="middle">D</text>
+                <!-- Vuln list -->
+                <rect x="12" y="108" width="456" height="176" rx="6" fill="#12122e"/>
+                <text x="24" y="122" font-size="8" fill="#fff" font-weight="bold">Vulnérabilités critiques</text>
+                <!-- CVE 1 -->
+                <rect x="24" y="128" width="432" height="42" rx="5" fill="#200a0a" stroke="#dc2626" stroke-width="0.5"/>
+                <rect x="24" y="128" width="4" height="42" rx="2" fill="#dc2626"/>
+                <text x="34" y="143" font-size="7.5" fill="#fca5a5" font-weight="bold">CVE-2024-1234 · SQL Injection — /api/users?id=</text>
+                <text x="34" y="156" font-size="6.5" fill="#888">CVSS 9.8 · Exploitation confirmée · accès BDD complet possible · données clients exposées</text>
+                <rect x="390" y="132" width="56" height="12" rx="4" fill="#7c2d12"/>
+                <text x="418" y="141" font-size="6" fill="#fca5a5" text-anchor="middle">CVSS 9.8</text>
+                <!-- CVE 2 -->
+                <rect x="24" y="176" width="432" height="42" rx="5" fill="#200a0a" stroke="#dc2626" stroke-width="0.5"/>
+                <rect x="24" y="176" width="4" height="42" rx="2" fill="#dc2626"/>
+                <text x="34" y="191" font-size="7.5" fill="#fca5a5" font-weight="bold">RCE via File Upload — /admin/upload.php</text>
+                <text x="34" y="204" font-size="6.5" fill="#888">CVSS 9.1 · Shell web uploadé et exécuté · accès OS complet · pivot réseau possible</text>
+                <rect x="390" y="180" width="56" height="12" rx="4" fill="#7c2d12"/>
+                <text x="418" y="189" font-size="6" fill="#fca5a5" text-anchor="middle">CVSS 9.1</text>
+                <!-- CVE 3 -->
+                <rect x="24" y="224" width="432" height="42" rx="5" fill="#1c1200" stroke="#d97706" stroke-width="0.5"/>
+                <rect x="24" y="224" width="4" height="42" rx="2" fill="#d97706"/>
+                <text x="34" y="239" font-size="7.5" fill="#fde68a" font-weight="bold">Credentials en clair dans fichier .env exposé</text>
+                <text x="34" y="252" font-size="6.5" fill="#888">CVSS 8.6 · DB_PASSWORD, AWS_SECRET exposés · accès cloud non autorisé possible</text>
+                <rect x="390" y="228" width="56" height="12" rx="4" fill="#713f12"/>
+                <text x="418" y="237" font-size="6" fill="#fbbf24" text-anchor="middle">CVSS 8.6</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RGPD Audit -->
+      <div class="svc-solution-block reverse reveal">
+        <div class="sol-text">
+          <div class="sol-num" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">02</div>
+          <h3>Audit RGPD / NIS2</h3>
+          <p>La conformité réglementaire n'est pas optionnelle. Nous évaluons vos pratiques de traitement des données personnelles et votre niveau de conformité à la directive NIS2, et vous accompagnons dans la mise en œuvre des mesures correctives.</p>
+          <ul class="sol-list">
+            <li>Cartographie des données personnelles traitées</li>
+            <li>Évaluation du registre des traitements (ROPA)</li>
+            <li>Analyse des risques DPIA</li>
+            <li>Gap analysis NIS2 et plan de remédiation</li>
+            <li>Préparation à la notification de violation (72h CNIL)</li>
+          </ul>
+          <div class="sol-brands"><span>CNIL</span><span>ENISA</span><span>ISO 27001</span><span>NIS2</span></div>
+        </div>
+        <div class="sol-visual">
+          <div class="mock-browser">
+            <div class="mock-bar"><div class="mock-dots"><span></span><span></span><span></span></div><div class="mock-url">rgpd-audit / conformite-dashboard</div></div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" width="100%">
+                <rect width="480" height="280" fill="#080814"/>
+                <rect width="480" height="38" fill="#0d0d22"/>
+                <text x="16" y="24" font-size="10" fill="#fff" font-weight="bold">Audit RGPD/NIS2 — Tableau de conformité</text>
+                <!-- Overall score -->
+                <rect x="12" y="48" width="140" height="80" rx="8" fill="#12122e"/>
+                <text x="82" y="64" font-size="7" fill="#818cf8" text-anchor="middle">Score global RGPD</text>
+                <text x="82" y="100" font-size="32" fill="#fbbf24" font-weight="bold" text-anchor="middle">68%</text>
+                <text x="82" y="116" font-size="7" fill="#fbbf24" text-anchor="middle">⚠ Non conforme</text>
+                <rect x="162" y="48" width="140" height="80" rx="8" fill="#12122e"/>
+                <text x="232" y="64" font-size="7" fill="#818cf8" text-anchor="middle">Score NIS2</text>
+                <text x="232" y="100" font-size="32" fill="#f87171" font-weight="bold" text-anchor="middle">41%</text>
+                <text x="232" y="116" font-size="7" fill="#f87171" text-anchor="middle">✗ Critique</text>
+                <rect x="312" y="48" width="156" height="80" rx="8" fill="#12122e"/>
+                <text x="390" y="64" font-size="7" fill="#818cf8" text-anchor="middle">Actions requises</text>
+                <text x="390" y="88" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">14 critiques</text>
+                <text x="390" y="102" font-size="10" fill="#fbbf24" text-anchor="middle">8 importantes</text>
+                <text x="390" y="115" font-size="9" fill="#555" text-anchor="middle">22 mineures</text>
+                <!-- Domains -->
+                <rect x="12" y="140" width="456" height="124" rx="6" fill="#12122e"/>
+                <text x="24" y="156" font-size="8" fill="#fff" font-weight="bold">Conformité par domaine</text>
+                <!-- Progress bars -->
+                <text x="24" y="172" font-size="7" fill="#aaa">Registre des traitements</text>
+                <rect x="200" y="164" width="200" height="10" rx="4" fill="#1e1e40"/>
+                <rect x="200" y="164" width="170" height="10" rx="4" fill="#34d399" opacity="0.7"/>
+                <text x="408" y="173" font-size="7" fill="#34d399">85%</text>
+                <text x="24" y="190" font-size="7" fill="#aaa">Droits des personnes</text>
+                <rect x="200" y="182" width="200" height="10" rx="4" fill="#1e1e40"/>
+                <rect x="200" y="182" width="120" height="10" rx="4" fill="#fbbf24" opacity="0.7"/>
+                <text x="408" y="191" font-size="7" fill="#fbbf24">60%</text>
+                <text x="24" y="208" font-size="7" fill="#aaa">Sécurité des données</text>
+                <rect x="200" y="200" width="200" height="10" rx="4" fill="#1e1e40"/>
+                <rect x="200" y="200" width="80" height="10" rx="4" fill="#f87171" opacity="0.7"/>
+                <text x="408" y="209" font-size="7" fill="#f87171">40%</text>
+                <text x="24" y="226" font-size="7" fill="#aaa">Transferts hors UE</text>
+                <rect x="200" y="218" width="200" height="10" rx="4" fill="#1e1e40"/>
+                <rect x="200" y="218" width="140" height="10" rx="4" fill="#fbbf24" opacity="0.7"/>
+                <text x="408" y="227" font-size="7" fill="#fbbf24">70%</text>
+                <text x="24" y="244" font-size="7" fill="#aaa">DPO &amp; documentation</text>
+                <rect x="200" y="236" width="200" height="10" rx="4" fill="#1e1e40"/>
+                <rect x="200" y="236" width="36" height="10" rx="4" fill="#f87171" opacity="0.7"/>
+                <text x="408" y="245" font-size="7" fill="#f87171">18%</text>
+                <text x="24" y="256" font-size="7" fill="#555">Rapport complet disponible · Prochaine échéance CNIL : 3 mois</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-cta">
+    <div class="svc-cta-inner">
+      <h2>Connaissez-vous vraiment vos failles ?</h2>
+      <p>Un pentest ou un audit de conformité révèle ce que les scans automatiques ratent. Nos rapports sont actionnables, priorisés et livrés avec un plan de remédiation.</p>
+      <div class="svc-cta-btns">
+        <a href="contact.html" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;">
+          <span>Demander un audit</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="../index.html#services" class="btn btn-ghost">Voir les autres services</a>
+      </div>
+      <div class="svc-nav-other">
+        <a href="incident.html" class="svc-next-card">← Réponse aux Incidents</a>
+        <a href="formation.html" class="svc-next-card">Formation & Sensibilisation →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriser</p></div>
+      <div class="footer-links"><a href="../index.html#services">Services</a><a href="../pages/swm.html">SWM</a><a href="contact.html">Contact</a></div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

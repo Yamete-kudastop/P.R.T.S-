@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarifs — P.R.T.S. Cybersécurité</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/service.css" />
+  <link rel="stylesheet" href="../css/extras.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .reveal{opacity:0;transform:translateY(20px);}
+  </style>
+</head>
+<body class="service-page">
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="quiz.html">Quiz cyber</a></li>
+        <li><a href="contact.html" class="nav-cta">Nous contacter</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="../index.html#services">Services</a><a href="quiz.html">Quiz cyber</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="svc-hero">
+    <div class="svc-hero-bg"></div>
+    <div class="svc-hero-content" style="max-width:800px; text-align:center; margin:0 auto;">
+      <div class="svc-breadcrumb" style="justify-content:center;">
+        <a href="../index.html">P.R.T.S.</a><span>/</span><span class="active">Tarifs</span>
+      </div>
+      <h1 class="svc-title" style="text-align:center;">Des packs<br><em>transparents.</em></h1>
+      <p class="svc-subtitle" style="margin:0 auto 40px; text-align:center;">Chaque structure est différente. Nos packs sont conçus pour s'adapter à votre taille, votre maturité cyber et votre budget — du premier pas jusqu'au niveau entreprise.</p>
+      <div class="pricing-toggle">
+        <button class="ptog-btn active" id="btn-unitaire" onclick="showPricing('unitaire')">Prestations unitaires</button>
+        <button class="ptog-btn" id="btn-packs" onclick="showPricing('packs')">Packs complets</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKS PRICING -->
+  <section class="pricing-section" id="view-packs" style="display:none;">
+    <div class="section-inner">
+      <div class="pricing-grid">
+
+        <!-- Pack Base -->
+        <div class="pricing-card reveal" data-index="0">
+          <div class="pc-header">
+            <div class="pc-level">Niveau 0</div>
+            <h3>Pack Base</h3>
+            <p class="pc-tagline">Sensibilisation & hygiène numérique</p>
+            <div class="pc-price"><span class="pc-amount">290€</span><span class="pc-detail">– 350€ / session</span></div>
+            <p class="pc-audience">Toute structure sans prérequis technique</p>
+          </div>
+          <ul class="pc-features">
+            <li class="yes">Atelier sensibilisation (30–45 min)</li>
+            <li class="yes">Reconnaître le phishing</li>
+            <li class="yes">Mots de passe solides</li>
+            <li class="yes">Mini-formations thématiques</li>
+            <li class="yes">Quiz d'évaluation de maturité</li>
+            <li class="yes">Kit sensibilisation PDF</li>
+            <li class="yes">Score de maturité cyber</li>
+            <li class="yes">Fiches pratiques personnalisées</li>
+            <li class="no">Audit réseau</li>
+            <li class="no">Analyse VirusTotal</li>
+            <li class="no">Rapport d'incident</li>
+          </ul>
+          <a href="contact.html" class="pc-cta">Démarrer →</a>
+        </div>
+
+        <!-- Pack Essentiel -->
+        <div class="pricing-card reveal" data-index="1">
+          <div class="pc-header">
+            <div class="pc-level">Niveau 1</div>
+            <h3>Pack Essentiel</h3>
+            <p class="pc-tagline">Sensibilisation + Mini-Audit</p>
+            <div class="pc-price"><span class="pc-amount">450€</span><span class="pc-detail">/ intervention</span></div>
+            <p class="pc-audience">Indépendants, associations, freelances</p>
+          </div>
+          <ul class="pc-features">
+            <li class="yes">Tout le Pack Base</li>
+            <li class="yes">Mini-audit réseau (box, Wi-Fi)</li>
+            <li class="yes">Vérification mots de passe</li>
+            <li class="yes">Évaluation des risques (faible/moyen/critique)</li>
+            <li class="yes">Atelier interactif (20–30 min)</li>
+            <li class="yes">Top 10 actions simples</li>
+            <li class="yes">Rapport synthétique (4–6 pages)</li>
+            <li class="yes">Checklist hygiène numérique</li>
+            <li class="no">Campagne phishing simulé</li>
+            <li class="no">Dashboard de sécurité</li>
+            <li class="no">SIEM / monitoring</li>
+          </ul>
+          <a href="contact.html" class="pc-cta">Démarrer →</a>
+        </div>
+
+        <!-- Pack Avancé -->
+        <div class="pricing-card featured reveal" data-index="2">
+          <div class="pc-featured-label">Recommandé</div>
+          <div class="pc-header">
+            <div class="pc-level">Niveau 2</div>
+            <h3>Pack Avancé</h3>
+            <p class="pc-tagline">Audit complet + Phishing + Dashboard</p>
+            <div class="pc-price"><span class="pc-amount">900€</span><span class="pc-detail">/ mission</span></div>
+            <p class="pc-audience">PME, hôtels, bureaux, associations structurées</p>
+          </div>
+          <ul class="pc-features">
+            <li class="yes">Tout le Pack Essentiel</li>
+            <li class="yes">Audit réseau approfondi</li>
+            <li class="yes">Analyse exposition + mots de passe</li>
+            <li class="yes">Campagne phishing simulée (1 vague)</li>
+            <li class="yes">Analyse des clics + débriefing</li>
+            <li class="yes">Dashboard de sécurité</li>
+            <li class="yes">Score de maturité cyber</li>
+            <li class="yes">Rapport complet (10–15 pages)</li>
+            <li class="yes">Plan d'amélioration priorisé</li>
+            <li class="no">SIEM opérationnel</li>
+            <li class="no">Démo attaque/défense live</li>
+          </ul>
+          <a href="contact.html" class="pc-cta pc-cta-featured">Démarrer →</a>
+        </div>
+
+        <!-- Pack Premium -->
+        <div class="pricing-card reveal" data-index="3">
+          <div class="pc-header">
+            <div class="pc-level">Niveau 3</div>
+            <h3>Pack Premium</h3>
+            <p class="pc-tagline">Audit + SIEM + Démo Attaque/Défense</p>
+            <div class="pc-price"><span class="pc-amount">1 200€</span><span class="pc-detail">/ mission</span></div>
+            <p class="pc-audience">Entreprises exigeantes, écoles, jurys</p>
+          </div>
+          <ul class="pc-features">
+            <li class="yes">Tout le Pack Avancé</li>
+            <li class="yes">Mini-SIEM opérationnel (Wazuh / ELK)</li>
+            <li class="yes">Collecte de logs réseau + auth</li>
+            <li class="yes">Dashboard d'alertes et d'événements</li>
+            <li class="yes">Scénario d'attaque fictif (scan, brute force, malware)</li>
+            <li class="yes">Détection live via SIEM</li>
+            <li class="yes">Rapport d'incident technique + vulgarisé</li>
+            <li class="yes">Vidéo ou démonstration live possible</li>
+            <li class="yes">Accompagnement pédagogique complet</li>
+            <li class="yes">Bonnes pratiques avancées</li>
+          </ul>
+          <a href="contact.html" class="pc-cta">Démarrer →</a>
+        </div>
+
+      </div>
+
+      <!-- Tableau comparatif -->
+      <div class="pricing-compare reveal">
+        <h2 class="section-title" style="text-align:center; margin-bottom:40px;">Comparatif détaillé</h2>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Fonctionnalité</th>
+                <th>Base</th>
+                <th>Essentiel</th>
+                <th class="col-featured">Avancé</th>
+                <th>Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="tr-group"><td colspan="5">Sensibilisation</td></tr>
+              <tr><td>Atelier sensibilisation</td><td>✓</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Mini-formations thématiques</td><td>✓</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Quiz de maturité</td><td>✓</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Score de maturité cyber</td><td>✓</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr class="tr-group"><td colspan="5">Audit & Analyse</td></tr>
+              <tr><td>Mini-audit réseau</td><td>—</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Audit réseau approfondi</td><td>—</td><td>—</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Analyse exposition credentials</td><td>—</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr class="tr-group"><td colspan="5">Tests & Simulations</td></tr>
+              <tr><td>Campagne phishing simulée</td><td>—</td><td>—</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Scénario d'attaque live</td><td>—</td><td>—</td><td class="col-featured">—</td><td>✓</td></tr>
+              <tr class="tr-group"><td colspan="5">Livrables</td></tr>
+              <tr><td>Rapport synthétique</td><td>—</td><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Rapport complet (10–15 pages)</td><td>—</td><td>—</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Dashboard de sécurité</td><td>—</td><td>—</td><td class="col-featured">✓</td><td>✓</td></tr>
+              <tr><td>Mini-SIEM opérationnel</td><td>—</td><td>—</td><td class="col-featured">—</td><td>✓</td></tr>
+              <tr><td>Rapport d'incident technique</td><td>—</td><td>—</td><td class="col-featured">—</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNITAIRES PRICING -->
+  <section class="pricing-section" id="view-unitaire">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">À la carte</span>
+        <h2 class="section-title">Prestations<br><em>unitaires</em></h2>
+        <p class="section-desc">Besoin d'une prestation précise ? Choisissez exactement ce dont vous avez besoin.</p>
+      </div>
+      <div class="unitaire-grid reveal">
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <div class="uc-info">
+            <h4>Atelier sensibilisation</h4>
+            <p>Session collective, toutes tailles</p>
+          </div>
+          <div class="uc-price">150 – 350€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="uc-info">
+            <h4>Campagne phishing simulé</h4>
+            <p>1 vague, analyse + rapport</p>
+          </div>
+          <div class="uc-price">300 – 500€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="uc-info">
+            <h4>Audit basique</h4>
+            <p>Réseau, Wi-Fi, exposition</p>
+          </div>
+          <div class="uc-price">300 – 500€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="uc-info">
+            <h4>Audit PME complet</h4>
+            <p>Infrastructure + recommandations</p>
+          </div>
+          <div class="uc-price">600 – 900€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+          <div class="uc-info">
+            <h4>Rapport complet</h4>
+            <p>Analyse + plan de remédiation</p>
+          </div>
+          <div class="uc-price">900 – 1 200€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="uc-info">
+            <h4>SIEM simple</h4>
+            <p>Déploiement + configuration</p>
+          </div>
+          <div class="uc-price">400 – 700€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <div class="uc-info">
+            <h4>SIEM + démo attaque</h4>
+            <p>Scénario complet attaque/défense</p>
+          </div>
+          <div class="uc-price">700 – 1 000€</div>
+        </div>
+        <div class="unitaire-card">
+          <div class="uc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg></div>
+          <div class="uc-info">
+            <h4>vCISO externalisé</h4>
+            <p>Accompagnement mensuel</p>
+          </div>
+          <div class="uc-price">Sur devis</div>
+        </div>
+      </div>
+      <p class="pricing-note reveal">Tous les tarifs sont indicatifs et peuvent varier selon la taille de votre structure, la complexité de l'infrastructure et la durée de la mission. <a href="contact.html">Demandez un devis gratuit →</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ PRICING -->
+  <section class="faq-pricing" style="background:#0a0a18;">
+    <div class="section-inner" style="max-width:800px;">
+      <div class="section-header reveal">
+        <span class="section-tag">Questions fréquentes</span>
+        <h2 class="section-title">Tout ce que vous<br><em>voulez savoir.</em></h2>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Ces tarifs sont-ils fixes ?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-a"><p>Les tarifs indiqués sont des fourchettes indicatives. Le tarif exact dépend de la taille de votre structure, de la complexité de l'infrastructure, du nombre de participants et de la durée de la mission. Contactez-nous pour un devis personnalisé gratuit sous 24h.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Proposez-vous des facilités de paiement ?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-a"><p>Oui. Pour les missions de plus de 500€, nous proposons un paiement en deux fois sans frais (50% à la commande, 50% à la livraison). Pour les missions récurrentes ou les contrats annuels, des conditions spéciales sont applicables.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Quelle est la différence entre les packs et les prestations unitaires ?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-a"><p>Les packs combinent plusieurs prestations avec une remise par rapport aux tarifs unitaires. Ils sont conçus pour une progression logique : sensibilisation → audit → test → monitoring. Les prestations unitaires sont idéales si vous avez déjà une base solide et souhaitez renforcer un point précis.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Quel pack me recommandez-vous ?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-a"><p>Le Pack Essentiel est idéal pour une première mise en sécurité. Le Pack Avancé est notre recommandation pour toute PME ou association qui souhaite une vue complète avec tests humains (phishing). Si vous souhaitez intégrer un SIEM ou démontrer votre niveau de sécurité à des tiers (clients, jurys, assurances), choisissez le Pack Premium. <a href="quiz.html">Faites notre quiz pour une recommandation personnalisée →</a></p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Les interventions sont-elles réalisées en présentiel ?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-a"><p>Selon la prestation : les audits réseau nécessitent une présence physique. Les ateliers de sensibilisation et les formations peuvent être réalisés en présentiel ou en visioconférence selon votre préférence. Les rapports et livrables sont toujours numériques.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="svc-cta">
+    <div class="svc-cta-inner">
+      <h2>Pas sûr de ce dont<br>vous avez besoin ?</h2>
+      <p>Faites notre quiz de 2 minutes pour obtenir une recommandation personnalisée, ou contactez-nous directement pour un échange sans engagement.</p>
+      <div class="svc-cta-btns">
+        <a href="quiz.html" class="btn btn-primary">
+          <span>Faire le quiz cyber</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="contact.html" class="btn btn-ghost">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriser</p></div>
+      <div class="footer-links">
+        <a href="../index.html#services">Services</a><a href="tarifs.html">Tarifs</a>
+        <a href="quiz.html">Quiz</a><a href="blog.html">Blog</a>
+        <a href="swm.html">SWM</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function showPricing(mode) {
+      document.getElementById('view-packs').style.display = mode === 'packs' ? 'block' : 'none';
+      document.getElementById('view-unitaire').style.display = mode === 'unitaire' ? 'block' : 'none';
+      document.getElementById('btn-packs').classList.toggle('active', mode === 'packs');
+      document.getElementById('btn-unitaire').classList.toggle('active', mode === 'unitaire');
+    }
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+    showPricing('packs');
+  </script>
+</body>
+</html>

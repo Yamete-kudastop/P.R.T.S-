@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page introuvable | P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;min-height:100vh;display:flex;flex-direction:column;}
+    .p404{flex:1;display:flex;align-items:center;justify-content:center;padding:80px 24px;position:relative;overflow:hidden;}
+    .p404-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(55,48,163,.12) 0%,transparent 70%);pointer-events:none;}
+    .p404-inner{text-align:center;position:relative;z-index:2;max-width:600px;}
+    .p404-code{font-family:'JetBrains Mono',monospace;font-size:clamp(5rem,15vw,10rem);font-weight:700;line-height:1;background:linear-gradient(135deg,#3730a3,#818cf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+    .p404-terminal{background:#0d0d20;border:1px solid rgba(129,140,248,.2);border-radius:12px;padding:20px 24px;margin:28px auto;max-width:440px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+    .pt-line{color:#555;margin-bottom:6px;}
+    .pt-line .prompt{color:#6366f1;}
+    .pt-line .cmd{color:#fff;}
+    .pt-line .err{color:#f87171;}
+    .pt-line .ok{color:#34d399;}
+    .pt-cursor{display:inline-block;width:8px;height:14px;background:#818cf8;vertical-align:middle;animation:blink .8s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    h1{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:12px;}
+    h1 em{font-style:italic;color:#a78bfa;}
+    .p404-desc{font-size:.95rem;color:#9090b0;line-height:1.7;margin-bottom:36px;}
+    .p404-links{display:flex;flex-direction:column;gap:12px;align-items:center;}
+    .p404-link-main{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0f1f4e;padding:14px 32px;border-radius:50px;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;transition:transform .25s,box-shadow .25s;text-decoration:none;}
+    .p404-link-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3);}
+    .p404-quicklinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;}
+    .p404-ql{color:#818cf8;font-size:.85rem;padding:7px 16px;border-radius:50px;border:1px solid rgba(129,140,248,.2);background:rgba(129,140,248,.06);transition:all .2s;text-decoration:none;}
+    .p404-ql:hover{background:rgba(129,140,248,.15);color:#fff;}
+    .p404-tip{margin-top:32px;font-size:.78rem;color:#555;background:#12122e;border-radius:10px;padding:12px 20px;display:inline-block;}
+    .p404-tip strong{color:#818cf8;}
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+    </div>
+  </nav>
+
+  <div class="p404">
+    <div class="p404-bg"></div>
+    <div class="p404-inner">
+      <div class="p404-code">404</div>
+      <div class="p404-terminal">
+        <div class="pt-line"><span class="prompt">prts@secure:~$ </span><span class="cmd">GET /page-introuvable</span></div>
+        <div class="pt-line"><span class="err">ERROR 404 — Resource not found</span></div>
+        <div class="pt-line"><span class="prompt">prts@secure:~$ </span><span class="cmd">scan --target this_page</span></div>
+        <div class="pt-line"><span class="ok">✓ Pas d'intrusion détectée</span></div>
+        <div class="pt-line"><span class="ok">✓ Vous n'êtes pas perdu, juste mal orienté</span></div>
+        <div class="pt-line"><span class="prompt">prts@secure:~$ </span><span class="cmd">redirect --home<span class="pt-cursor"></span></span></div>
+      </div>
+      <h1>Page <em>introuvable.</em></h1>
+      <p class="p404-desc">Cette page n'existe pas ou a été déplacée. Mais votre sécurité, elle, ne doit pas disparaître.</p>
+      <div class="p404-links">
+        <a href="../index.html" class="p404-link-main">
+          ← Retour à l'accueil
+        </a>
+        <div class="p404-quicklinks">
+          <a href="../index.html#services" class="p404-ql">Services</a>
+          <a href="tarifs.html" class="p404-ql">Tarifs</a>
+          <a href="quiz.html" class="p404-ql">Quiz cyber</a>
+          <a href="blog.html" class="p404-ql">Blog</a>
+          <a href="outils.html" class="p404-ql">Outils</a>
+          <a href="contact.html" class="p404-ql">Contact</a>
+        </div>
+      </div>
+      <div class="p404-tip">💡 Conseil sécurité du jour — <strong>Activez le 2FA</strong> sur tous vos comptes critiques.</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span></div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

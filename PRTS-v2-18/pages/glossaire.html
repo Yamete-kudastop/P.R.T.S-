@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossaire Cybersécurité | P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .glossary-page{background:#080814;min-height:100vh;padding:120px 24px 80px;}
+    .glossary-inner{max-width:1000px;margin:0 auto;}
+    .gl-hero{text-align:center;margin-bottom:56px;}
+    .gl-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#818cf8;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.2);padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+    .gl-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:12px;}
+    .gl-title em{font-style:italic;color:#a78bfa;}
+    .gl-desc{font-size:.95rem;color:#9090b0;line-height:1.7;max-width:540px;margin:0 auto 32px;}
+
+    /* SEARCH */
+    .gl-search-wrap{position:relative;max-width:540px;margin:0 auto 48px;}
+    .gl-search{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:14px 24px 14px 52px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:border-color .25s,box-shadow .25s;}
+    .gl-search::placeholder{color:rgba(255,255,255,.25);}
+    .gl-search:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.15);}
+    .gl-search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);opacity:.4;}
+
+    /* ALPHABET NAV */
+    .gl-alpha{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:48px;}
+    .gl-alpha a{width:32px;height:32px;border-radius:8px;background:#12122e;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;color:#9090b0;transition:all .2s;text-decoration:none;}
+    .gl-alpha a:hover,.gl-alpha a.has-terms{border-color:rgba(129,140,248,.3);color:#818cf8;}
+    .gl-alpha a.active{background:#3730a3;border-color:#6366f1;color:#fff;}
+
+    /* TERMS */
+    .gl-section{margin-bottom:48px;}
+    .gl-letter{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#1e1e50;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:12px;margin-bottom:20px;}
+    .gl-terms{display:flex;flex-direction:column;gap:0;}
+    .gl-term{border-bottom:1px solid rgba(255,255,255,.04);padding:20px 0;cursor:pointer;transition:background .2s;}
+    .gl-term:hover{padding-left:8px;}
+    .gl-term-header{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .gl-term-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff;}
+    .gl-term-cat{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:50px;}
+    .cat-attaque{background:rgba(248,113,113,.1);color:#fca5a5;border:1px solid rgba(248,113,113,.15);}
+    .cat-defense{background:rgba(52,211,153,.08);color:#34d399;border:1px solid rgba(52,211,153,.15);}
+    .cat-outil{background:rgba(129,140,248,.08);color:#818cf8;border:1px solid rgba(129,140,248,.15);}
+    .cat-reglementaire{background:rgba(251,191,36,.08);color:#fbbf24;border:1px solid rgba(251,191,36,.15);}
+    .cat-reseau{background:rgba(14,165,233,.08);color:#38bdf8;border:1px solid rgba(14,165,233,.15);}
+    .gl-term-def{font-size:.88rem;line-height:1.75;color:#9090b0;margin-top:12px;display:none;}
+    .gl-term.open .gl-term-def{display:block;}
+    .gl-term-chevron{color:#555;transition:transform .25s;flex-shrink:0;}
+    .gl-term.open .gl-term-chevron{transform:rotate(180deg);color:#818cf8;}
+    .gl-term-also{font-size:.78rem;color:#555;margin-top:8px;}
+    .gl-term-also a{color:#818cf8;text-decoration:none;}
+
+    .gl-no-results{text-align:center;color:#555;font-size:.95rem;padding:48px;display:none;}
+    .gl-count{text-align:center;font-size:.8rem;color:#555;margin-bottom:24px;}
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="outils.html">Outils</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="blog.html">Blog</a>
+      <a href="outils.html">Outils</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="glossary-page">
+    <div class="glossary-inner">
+      <div class="gl-hero">
+        <span class="gl-tag">Référence</span>
+        <h1 class="gl-title">Glossaire<br><em>cybersécurité</em></h1>
+        <p class="gl-desc">60+ termes techniques expliqués simplement — de l'APT au Zero-Day, comprendre le vocabulaire pour mieux se défendre.</p>
+      </div>
+
+      <div class="gl-search-wrap">
+        <svg class="gl-search-icon" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.5" width="18" height="18"><circle cx="9" cy="9" r="6"/><path d="M15 15l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input class="gl-search" type="text" placeholder="Rechercher un terme… (ex: ransomware, SIEM, CVE)" id="searchInput" oninput="filterTerms()"/>
+      </div>
+
+      <div class="gl-alpha" id="alphaNav"></div>
+      <div class="gl-count" id="termCount"></div>
+      <div id="glossaryContent"></div>
+      <div class="gl-no-results" id="noResults">Aucun terme trouvé pour cette recherche.</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriser</p></div>
+      <div class="footer-links">
+        <a href="../index.html#services">Services</a><a href="outils.html">Outils</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script>
+const terms = [
+  {name:"APT (Advanced Persistent Threat)",cat:"attaque",letter:"A",def:"Attaque sophistiquée et ciblée menée par un acteur étatique ou un groupe criminel organisé. L'APT reste discret pendant des mois pour exfiltrer des données ou préparer une frappe massive. Différent d'un malware opportuniste."},
+  {name:"Authentification multifacteur (MFA / 2FA)",cat:"defense",letter:"A",def:"Méthode de vérification d'identité exigeant au moins deux preuves : quelque chose que vous connaissez (mot de passe), quelque chose que vous possédez (téléphone/token), ou quelque chose que vous êtes (biométrie). Réduit de 99.9% les compromissions de comptes."},
+  {name:"ACL (Access Control List)",cat:"reseau",letter:"A",def:"Liste de règles définissant quels utilisateurs ou systèmes ont accès à quelles ressources réseau. Composant fondamental de toute politique de sécurité réseau."},
+  {name:"Audit de sécurité",cat:"defense",letter:"A",def:"Évaluation systématique de la sécurité d'un système d'information. Comprend la revue des configurations, des accès, des journaux et des procédures. Peut être interne ou réalisé par un prestataire externe certifié."},
+  {name:"Backdoor (porte dérobée)",cat:"attaque",letter:"B",def:"Accès caché implanté dans un système à l'insu de son propriétaire, permettant à un attaquant de s'y connecter discrètement. Peut être installé via un malware ou intentionnellement laissé par un développeur malveillant."},
+  {name:"Brute Force",cat:"attaque",letter:"B",def:"Technique d'attaque consistant à tester toutes les combinaisons possibles de mots de passe jusqu'à trouver le bon. Un mot de passe de 8 caractères peut être cracké en quelques heures. La MFA et le verrouillage après X tentatives sont les défenses principales."},
+  {name:"BYOD (Bring Your Own Device)",cat:"reseau",letter:"B",def:"Politique permettant aux employés d'utiliser leurs appareils personnels pour des usages professionnels. Crée des risques majeurs si les appareils ne sont pas gérés : données mélangées, absence de chiffrement, perte d'appareil."},
+  {name:"C2 (Command & Control)",cat:"attaque",letter:"C",def:"Infrastructure utilisée par les attaquants pour communiquer avec les malwares installés sur des machines victimes. Le serveur C2 envoie des commandes (exfiltrer, chiffrer, attendre) et reçoit les données volées."},
+  {name:"CERT (Computer Emergency Response Team)",cat:"defense",letter:"C",def:"Équipe spécialisée dans la gestion des incidents de sécurité. Le CERT-FR est l'équipe nationale française rattachée à l'ANSSI. Publie des alertes sur les vulnérabilités et coordonne la réponse aux incidents nationaux."},
+  {name:"CVE (Common Vulnerabilities and Exposures)",cat:"outil",letter:"C",def:"Système de référencement standardisé des vulnérabilités connues. Chaque faille reçoit un identifiant unique (ex: CVE-2024-1234) et un score CVSS de 0 à 10. Permet de communiquer précisément sur les failles entre organisations."},
+  {name:"CVSS (Common Vulnerability Scoring System)",cat:"outil",letter:"C",def:"Système de notation standardisé de la criticité des vulnérabilités, de 0 (aucun) à 10 (critique). Évalue l'impact, la complexité d'exploitation et les privileges nécessaires. Un CVSS ≥ 9.0 nécessite un patch immédiat."},
+  {name:"Chiffrement (Encryption)",cat:"defense",letter:"C",def:"Transformation de données lisibles en données illisibles sans la clé de déchiffrement. Deux types : symétrique (même clé pour chiffrer/déchiffrer, ex: AES-256) et asymétrique (clé publique/privée, ex: RSA). Indispensable pour les données au repos et en transit."},
+  {name:"Credential Stuffing",cat:"attaque",letter:"C",def:"Attaque utilisant des identifiants volés lors de fuites de données (des milliards disponibles sur le dark web) pour tenter de se connecter à d'autres services. Exploite la réutilisation de mots de passe. La MFA est la seule vraie protection."},
+  {name:"DDoS (Distributed Denial of Service)",cat:"attaque",letter:"D",def:"Attaque visant à rendre un service indisponible en le saturant de requêtes provenant de milliers de machines compromises (botnet). Peut coûter des milliers d'euros par heure d'indisponibilité."},
+  {name:"Dark Web",cat:"outil",letter:"D",def:"Partie du web accessible uniquement via des logiciels spéciaux (Tor). Héberge des marchés illégaux de données volées, outils de hacking, drogues, armes. Surveiller le dark web permet de détecter si des données de votre organisation ont été volées."},
+  {name:"DLP (Data Loss Prevention)",cat:"defense",letter:"D",def:"Ensemble de technologies et procédures visant à empêcher la fuite de données sensibles en dehors de l'organisation. Surveille les emails, les clés USB, les transferts cloud et bloque les envois non autorisés."},
+  {name:"DPO (Data Protection Officer)",cat:"reglementaire",letter:"D",def:"Délégué à la Protection des Données : responsable de la conformité RGPD dans une organisation. Obligatoire pour certaines entreprises. Point de contact avec la CNIL en cas d'incident ou de contrôle."},
+  {name:"EDR (Endpoint Detection & Response)",cat:"defense",letter:"E",def:"Solution de sécurité avancée pour les postes de travail et serveurs, détectant les comportements anormaux en temps réel (vs antivirus classique qui ne connaît que les signatures connues). Permet l'isolement automatique et l'investigation forensique."},
+  {name:"Exploit",cat:"attaque",letter:"E",def:"Programme ou technique qui tire parti d'une vulnérabilité pour compromettre un système. Un exploit peut être public (connu et partiellement mitigé) ou privé (0-day, non connu du fabricant, très dangereux)."},
+  {name:"Exfiltration",cat:"attaque",letter:"E",def:"Vol et transfert de données sensibles depuis un réseau compromis vers l'extérieur, généralement de manière discrète (via des canaux DNS, HTTPS, cloud légitimes). Première étape de la double extorsion dans les ransomwares modernes."},
+  {name:"Firewall (pare-feu)",cat:"defense",letter:"F",def:"Dispositif filtrant le trafic réseau selon des règles prédéfinies. Le NGF (Next-Generation Firewall) va plus loin : inspection applicative, identification des utilisateurs, IDS/IPS intégré. Première ligne de défense périmétrique."},
+  {name:"Forensics (investigation numérique)",cat:"defense",letter:"F",def:"Science de la collecte, préservation et analyse de preuves numériques. En cybersécurité, permet de reconstituer la chronologie d'une attaque, identifier le vecteur d'entrée et produire des preuves légalement recevables."},
+  {name:"GDPR / RGPD",cat:"reglementaire",letter:"G",def:"Règlement Général sur la Protection des Données (UE, 2018). Encadre la collecte et le traitement des données personnelles des citoyens européens. Amendes jusqu'à 4% du CA mondial ou 20M€. Obligation de notifier les violations à la CNIL sous 72h."},
+  {name:"Hacker",cat:"attaque",letter:"H",def:"Terme générique. White hat : chercheur en sécurité éthique. Black hat : attaquant malveillant. Grey hat : entre les deux, parfois illégal mais sans intention de nuire. Le terme 'hacker' n'implique pas forcément une activité criminelle."},
+  {name:"Hash / Hachage",cat:"outil",letter:"H",def:"Fonction mathématique transformant des données de taille variable en une empreinte fixe unique. Utilisé pour vérifier l'intégrité des fichiers et stocker les mots de passe. SHA-256 est le standard actuel. Les algorithmes MD5 et SHA-1 sont considérés obsolètes."},
+  {name:"HTTPS / SSL / TLS",cat:"reseau",letter:"H",def:"Protocole sécurisé de communication web. TLS (Transport Layer Security) chiffre les échanges entre navigateur et serveur. Un cadenas dans la barre d'adresse signifie que la connexion est chiffrée — mais pas que le site est légitime."},
+  {name:"IDS / IPS",cat:"defense",letter:"I",def:"Intrusion Detection System (détection) / Intrusion Prevention System (blocage). L'IDS surveille et alerte sur les trafics suspects. L'IPS va plus loin et bloque automatiquement. Souvent intégré dans les firewalls NGF modernes."},
+  {name:"Incident de sécurité",cat:"defense",letter:"I",def:"Tout événement compromettant la confidentialité, l'intégrité ou la disponibilité d'un système. Doit être documenté, qualifié et traité selon une procédure prédéfinie (PRI : Plan de Réponse aux Incidents)."},
+  {name:"Injection SQL",cat:"attaque",letter:"I",def:"Attaque exploitant une faille de validation des entrées pour insérer du code SQL malveillant dans une requête de base de données. Peut permettre la lecture, modification ou suppression de toutes les données. CVSS souvent > 9.0."},
+  {name:"IoT (Internet of Things)",cat:"reseau",letter:"I",def:"Appareils connectés à Internet : caméras, thermostats, imprimantes, capteurs industriels. Souvent mal sécurisés (mots de passe par défaut, pas de mises à jour). Cible privilégiée pour constituer des botnets ou pénétrer un réseau."},
+  {name:"Keylogger",cat:"attaque",letter:"K",def:"Logiciel malveillant enregistrant les frappes clavier et les transmettant à l'attaquant. Permet de capturer mots de passe, numéros de carte bancaire, messages. Peut être matériel (branché sur le clavier) ou logiciel."},
+  {name:"Latéralisation (Lateral Movement)",cat:"attaque",letter:"L",def:"Phase d'une attaque où l'intrus, après son accès initial, se déplace d'une machine à l'autre dans le réseau pour élargir son emprise, escalader ses privilèges et atteindre ses cibles réelles (serveurs critiques, sauvegardes)."},
+  {name:"Malware",cat:"attaque",letter:"M",def:"Logiciel malveillant (virus, trojan, ransomware, spyware, rootkit...). Se propage via pièces jointes, téléchargements, clés USB, sites compromis. L'EDR détecte les comportements anormaux là où un antivirus signature échoue."},
+  {name:"MFA (Multi-Factor Authentication)",cat:"defense",letter:"M",def:"Voir Authentification multifacteur. Standard de sécurité indispensable sur tous les comptes sensibles. Le TOTP (Google Authenticator, Authy) est plus sûr que le SMS qui peut être intercepté via SIM swapping."},
+  {name:"Mimikatz",cat:"attaque",letter:"M",def:"Outil open-source utilisé par les attaquants pour extraire les mots de passe et hash NTLM stockés en mémoire Windows (LSASS). Incontournable dans les phases post-exploitation. Détecté par les EDR modernes."},
+  {name:"NIS2 (Network and Information Security 2)",cat:"reglementaire",letter:"N",def:"Directive européenne de cybersécurité (2023, transposée en 2024). Élargit NIS1 à 18 secteurs et aux entreprises de +50 salariés ou +10M€ CA. Obligations : gestion des risques, notification incidents 24h, sécurité de la chaîne d'approvisionnement. Amendes jusqu'à 10M€ ou 2% du CA."},
+  {name:"OSINT (Open Source Intelligence)",cat:"outil",letter:"O",def:"Collecte et analyse d'informations accessibles publiquement (réseaux sociaux, domaines, fuites, dark web) pour préparer une attaque ou une évaluation de sécurité. Un pentest commence toujours par une phase OSINT."},
+  {name:"OWASP Top 10",cat:"defense",letter:"O",def:"Liste des 10 vulnérabilités web les plus critiques, maintenue par l'Open Web Application Security Project. Référence mondiale pour les développeurs et auditeurs. Inclut les injections SQL, XSS, mauvaise gestion des authentifications, etc."},
+  {name:"Pentest (Test d'intrusion)",cat:"outil",letter:"P",def:"Simulation contrôlée d'une attaque réelle pour identifier les vulnérabilités exploitables dans une infrastructure. Réalisé par des experts certifiés (OSCP, CEH). Produit un rapport avec les failles trouvées, leur criticité CVSS et les recommandations de remédiation."},
+  {name:"Phishing",cat:"attaque",letter:"P",def:"Attaque par ingénierie sociale via email, SMS (smishing) ou voix (vishing) visant à tromper la victime pour lui soutirer des identifiants ou installer un malware. Vecteur d'entrée initial dans 91% des cyberattaques."},
+  {name:"PRA / PCA",cat:"defense",letter:"P",def:"Plan de Reprise d'Activité / Plan de Continuité d'Activité. Définit comment l'organisation reprend ses opérations après un incident. Le PCA maintient une activité minimale pendant l'incident, le PRA définit comment retrouver un état normal."},
+  {name:"Ransomware",cat:"attaque",letter:"R",def:"Malware chiffrant les fichiers de la victime et exigeant une rançon (en crypto) pour la clé de déchiffrement. Les variantes modernes pratiquent la double extorsion : vol de données + chiffrement. Coût moyen d'un incident ransomware pour une PME : 1,8M€."},
+  {name:"Red Team",cat:"outil",letter:"R",def:"Équipe d'experts simulant une attaque réelle et complète contre une organisation (accès physique, ingénierie sociale, exploitation technique). Plus réaliste qu'un pentest classique, teste aussi les capacités de détection et réponse."},
+  {name:"RGPD",cat:"reglementaire",letter:"R",def:"Voir GDPR. Règlement européen sur la protection des données personnelles. Exige consentement explicite, droit à l'oubli, portabilité des données, notification de violation sous 72h à la CNIL."},
+  {name:"RSSI (Responsable de la Sécurité des Systèmes d'Information)",cat:"defense",letter:"R",def:"Dirigeant responsable de la stratégie et de l'exécution de la sécurité informatique dans une organisation. Le vCISO (Virtual CISO) est un RSSI externalisé, solution adaptée aux PME qui n'ont pas les moyens d'un poste à plein temps."},
+  {name:"SIEM (Security Information and Event Management)",cat:"defense",letter:"S",def:"Plateforme centralisant et corrélant les journaux de sécurité de toute l'infrastructure (réseau, endpoints, applications) pour détecter les anomalies et générer des alertes. Wazuh, Splunk, Microsoft Sentinel sont des exemples courants."},
+  {name:"Social Engineering",cat:"attaque",letter:"S",def:"Manipulation psychologique visant à obtenir des informations ou des accès sans recours à la technique. Phishing, vishing, usurpation d'identité, baiting (clé USB abandonnée). La formation humaine est la seule vraie défense."},
+  {name:"SOC (Security Operations Center)",cat:"defense",letter:"S",def:"Centre opérationnel de surveillance de la sécurité en temps réel, 24/7. Analyse les alertes SIEM, trie les vrais positifs, et coordonne la réponse aux incidents. Peut être interne ou externalisé (SOC-as-a-Service)."},
+  {name:"Spear Phishing",cat:"attaque",letter:"S",def:"Phishing ciblé et personnalisé : l'attaquant a fait des recherches (OSINT) sur la victime pour rendre l'email très crédible — faux collègue, faux client, faux dirigeant. Taux de succès bien supérieur au phishing générique."},
+  {name:"SQL Injection",cat:"attaque",letter:"S",def:"Voir Injection SQL. L'une des vulnérabilités web les plus anciennes et toujours présente. Exploite les formulaires, URLs et APIs mal sécurisés. Permet d'extraire, modifier ou supprimer des bases de données entières."},
+  {name:"TTP (Tactics, Techniques and Procedures)",cat:"outil",letter:"T",def:"Description standardisée des méthodes utilisées par les attaquants, organisée dans le framework MITRE ATT&CK. Permet aux défenseurs de mieux comprendre les menaces et d'adapter leurs contrôles de sécurité."},
+  {name:"Threat Intelligence",cat:"defense",letter:"T",def:"Renseignement sur les menaces : information sur les attaquants, leurs méthodes et leurs cibles, collectée et analysée pour améliorer la posture défensive. Alimente les SIEM, firewalls et EDR avec des indicateurs de compromission (IoC)."},
+  {name:"TOTP (Time-based One-Time Password)",cat:"defense",letter:"T",def:"Code à usage unique généré par une application (Google Authenticator, Authy) basé sur l'heure actuelle. Plus sûr que les SMS pour le 2FA car non interceptable par SIM swapping. Standard RFC 6238."},
+  {name:"Trojan (Cheval de Troie)",cat:"attaque",letter:"T",def:"Malware dissimulé dans un logiciel apparemment légitime. S'installe avec le consentement non éclairé de l'utilisateur. Peut ouvrir une backdoor, enregistrer les frappes, exfiltrer des données ou télécharger d'autres malwares."},
+  {name:"VPN (Virtual Private Network)",cat:"reseau",letter:"V",def:"Réseau privé virtuel chiffrant les communications entre un poste et un serveur. Protège contre l'interception sur les réseaux publics. Essentiel pour le télétravail. Attention : un VPN ne rend pas anonyme et ne protège pas contre les malwares."},
+  {name:"Vulnérabilité Zero-Day (0-day)",cat:"attaque",letter:"Z",def:"Faille de sécurité inconnue du fabricant et donc sans patch disponible. 'Zéro jour' pour se défendre. Très recherchées par les états et les cybercriminels, elles se négocient plusieurs millions d'euros sur les marchés spécialisés. Exemple : Log4Shell (2021)."},
+  {name:"WAF (Web Application Firewall)",cat:"defense",letter:"W",def:"Pare-feu applicatif filtrant le trafic HTTP/HTTPS vers les applications web. Protège contre les injections SQL, XSS, et autres attaques applicatives. Complément indispensable du firewall réseau pour les services exposés sur Internet."},
+  {name:"XSS (Cross-Site Scripting)",cat:"attaque",letter:"X",def:"Injection de scripts malveillants dans des pages web vues par d'autres utilisateurs. Permet de voler des cookies de session, rediriger vers des sites de phishing ou exécuter du code dans le navigateur des victimes. N°2 du OWASP Top 10."},
+  {name:"Zero Trust",cat:"defense",letter:"Z",def:"Modèle de sécurité basé sur le principe 'ne jamais faire confiance, toujours vérifier'. Chaque accès — interne ou externe — est authentifié, autorisé et tracé individuellement, indépendamment de la localisation. S'oppose au modèle périmétrique classique."},
+];
+
+function catClass(c) {
+  return {attaque:'cat-attaque',defense:'cat-defense',outil:'cat-outil',reglementaire:'cat-reglementaire',reseau:'cat-reseau'}[c]||'cat-outil';
+}
+function catLabel(c) {
+  return {attaque:'Attaque',defense:'Défense',outil:'Outil/Méthode',reglementaire:'Réglementaire',reseau:'Réseau'}[c]||c;
+}
+
+function renderGlossary(filtered) {
+  const grouped = {};
+  filtered.forEach(t => {
+    if (!grouped[t.letter]) grouped[t.letter] = [];
+    grouped[t.letter].push(t);
+  });
+
+  const content = document.getElementById('glossaryContent');
+  const noRes = document.getElementById('noResults');
+  const countEl = document.getElementById('termCount');
+
+  if (filtered.length === 0) {
+    content.innerHTML = '';
+    noRes.style.display = 'block';
+    countEl.textContent = '';
+    return;
+  }
+  noRes.style.display = 'none';
+  countEl.textContent = filtered.length + ' terme' + (filtered.length > 1 ? 's' : '');
+
+  content.innerHTML = Object.keys(grouped).sort().map(letter => `
+    <div class="gl-section" id="letter-${letter}">
+      <div class="gl-letter">${letter}</div>
+      <div class="gl-terms">
+        ${grouped[letter].map(t => `
+          <div class="gl-term" onclick="this.classList.toggle('open')">
+            <div class="gl-term-header">
+              <span class="gl-term-name">${t.name}</span>
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                <span class="gl-term-cat ${catClass(t.cat)}">${catLabel(t.cat)}</span>
+                <span class="gl-term-chevron">▾</span>
+              </div>
+            </div>
+            <div class="gl-term-def">${t.def}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // Alpha nav
+  const letters = Object.keys(grouped).sort();
+  const allLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  document.getElementById('alphaNav').innerHTML = allLetters.map(l => {
+    const has = letters.includes(l);
+    return `<a href="${has?'#letter-'+l:'#'}" class="${has?'has-terms':''}">${l}</a>`;
+  }).join('');
+}
+
+function filterTerms() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const filtered = q ? terms.filter(t =>
+    t.name.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)
+  ) : terms;
+  renderGlossary(filtered);
+}
+
+renderGlossary(terms);
+  </script>
+</body>
+</html>

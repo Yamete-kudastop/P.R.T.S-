@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devis rapide — P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .devis-page{min-height:100vh;padding:120px 24px 80px;display:flex;align-items:flex-start;justify-content:center;}
+    .devis-inner{max-width:680px;width:100%;}
+    .devis-header{text-align:center;margin-bottom:48px;}
+    .section-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#818cf8;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.2);padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+    h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:12px;}
+    h1 em{font-style:italic;color:#a78bfa;}
+    .devis-header p{font-size:.95rem;color:#9090b0;line-height:1.7;}
+
+    /* STEPPER */
+    .stepper{display:flex;align-items:center;gap:0;margin-bottom:48px;}
+    .step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
+    .step-circle{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:#555;transition:all .3s;}
+    .step.active .step-circle{background:#3730a3;border-color:#6366f1;color:#fff;}
+    .step.done .step-circle{background:#34d399;border-color:#059669;color:#fff;}
+    .step-label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#555;transition:color .3s;}
+    .step.active .step-label{color:#818cf8;}
+    .step.done .step-label{color:#34d399;}
+    .step-line{flex:1;height:2px;background:rgba(255,255,255,.06);transition:background .3s;}
+    .step-line.done{background:#34d399;}
+
+    /* FORM */
+    .devis-card{background:#12122e;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:40px;}
+    .step-content{display:none;animation:fadeIn .3s ease;}
+    .step-content.active{display:block;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .step-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:8px;}
+    .step-desc{font-size:.85rem;color:#9090b0;margin-bottom:28px;line-height:1.6;}
+    .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+    .option-btn{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;cursor:pointer;text-align:left;transition:all .25s;display:flex;align-items:flex-start;gap:12px;}
+    .option-btn:hover{border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.06);}
+    .option-btn.selected{border-color:#6366f1;background:rgba(55,48,163,.2);}
+    .ob-icon{font-size:1.4rem;flex-shrink:0;}
+    .ob-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:#fff;margin-bottom:3px;}
+    .ob-desc{font-size:.75rem;color:#9090b0;line-height:1.4;}
+    .form-field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+    .form-field label{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#818cf8;}
+    .form-field input,.form-field select,.form-field textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .25s;width:100%;box-sizing:border-box;}
+    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#818cf8;}
+    .form-field select option{background:#0d0d20;}
+    .form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,.2);}
+    .devis-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;}
+    .btn-back{background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:11px 24px;color:#9090b0;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:all .25s;}
+    .btn-back:hover{border-color:rgba(255,255,255,.3);color:#fff;}
+    .btn-next{background:linear-gradient(135deg,#3730a3,#6d28d9);border:none;border-radius:50px;padding:12px 32px;color:#fff;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:opacity .25s;display:flex;align-items:center;gap:8px;}
+    .btn-next:hover{opacity:.85;}
+    .estimate-box{background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.2);border-radius:14px;padding:20px;margin-bottom:24px;text-align:center;}
+    .est-label{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#818cf8;margin-bottom:8px;}
+    .est-price{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff;}
+    .est-note{font-size:.75rem;color:#555;margin-top:6px;}
+    .success-screen{text-align:center;padding:20px 0;}
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="devis-page">
+    <div class="devis-inner">
+      <div class="devis-header">
+        <span class="section-tag">Gratuit & sans engagement</span>
+        <h1>Devis rapide<br><em>en 3 étapes</em></h1>
+        <p>2 minutes pour obtenir une estimation personnalisée et être recontacté par un expert P.R.T.S. sous 24h.</p>
+      </div>
+
+      <div class="stepper" id="stepper">
+        <div class="step active" id="s1"><div class="step-circle">1</div><div class="step-label">Besoin</div></div>
+        <div class="step-line" id="l1"></div>
+        <div class="step" id="s2"><div class="step-circle">2</div><div class="step-label">Structure</div></div>
+        <div class="step-line" id="l2"></div>
+        <div class="step" id="s3"><div class="step-circle">3</div><div class="step-label">Contact</div></div>
+      </div>
+
+      <div class="devis-card">
+
+        <!-- ÉTAPE 1 -->
+        <div class="step-content active" id="step1">
+          <div class="step-title">De quoi avez-vous besoin ?</div>
+          <div class="step-desc">Sélectionnez votre besoin principal (plusieurs choix possibles).</div>
+          <div class="options-grid">
+            <button class="option-btn" onclick="toggleOption(this,'audit')">
+              <span class="ob-icon"></span><div><div class="ob-title">Audit de sécurité</div><div class="ob-desc">Évaluer mon niveau de risque actuel</div></div>
+            </button>
+            <button class="option-btn" onclick="toggleOption(this,'incident')">
+              <span class="ob-icon"></span><div><div class="ob-title">Réponse à incident</div><div class="ob-desc">J'ai subi ou je crains une attaque</div></div>
+            </button>
+            <button class="option-btn" onclick="toggleOption(this,'formation')">
+              <span class="ob-icon"></span><div><div class="ob-title">Formation équipe</div><div class="ob-desc">Sensibiliser mes collaborateurs</div></div>
+            </button>
+            <button class="option-btn" onclick="toggleOption(this,'conformite')">
+              <span class="ob-icon"></span><div><div class="ob-title">Conformité RGPD/NIS2</div><div class="ob-desc">Me mettre en conformité réglementaire</div></div>
+            </button>
+            <button class="option-btn" onclick="toggleOption(this,'pentest')">
+              <span class="ob-icon"></span><div><div class="ob-title">Pentest</div><div class="ob-desc">Tester la résistance de mon infra</div></div>
+            </button>
+            <button class="option-btn" onclick="toggleOption(this,'siem')">
+              <span class="ob-icon"></span><div><div class="ob-title">SIEM / Monitoring</div><div class="ob-desc">Surveiller mon réseau en continu</div></div>
+            </button>
+          </div>
+          <div class="devis-nav">
+            <span></span>
+            <button class="btn-next" onclick="nextStep(1)">Étape suivante <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 -->
+        <div class="step-content" id="step2">
+          <div class="step-title">Votre structure</div>
+          <div class="step-desc">Ces informations nous permettent d'affiner l'estimation.</div>
+          <div class="form-field">
+            <label>Secteur d'activité</label>
+            <select id="q_sector" onchange="updateEstimate()">
+              <option value="">Sélectionnez…</option>
+              <option value="sante">Santé / Médical</option>
+              <option value="industrie">Industrie / Manufacturing</option>
+              <option value="commerce">Commerce / Retail</option>
+              <option value="it">IT / Numérique / SaaS</option>
+              <option value="collectivite">Collectivité / Administration</option>
+              <option value="education">Éducation / Association</option>
+              <option value="finance">Finance / Assurance</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Taille de votre structure</label>
+            <select id="q_size" onchange="updateEstimate()">
+              <option value="">Sélectionnez…</option>
+              <option value="1">Indépendant / 1 personne</option>
+              <option value="10">TPE — 2 à 10 personnes</option>
+              <option value="50">PME — 11 à 50 personnes</option>
+              <option value="250">PME — 51 à 250 personnes</option>
+              <option value="500">ETM — +250 personnes</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Urgence</label>
+            <select id="q_urgency">
+              <option value="decouverte">Découverte / pas d'urgence</option>
+              <option value="mois">Dans le mois</option>
+              <option value="semaine">Cette semaine</option>
+              <option value="maintenant">Incident en cours — URGENT</option>
+            </select>
+          </div>
+          <div class="estimate-box" id="estimateBox" style="display:none;">
+            <div class="est-label">Estimation indicative</div>
+            <div class="est-price" id="estPrice">—</div>
+            <div class="est-note">Tarif définitif après échange avec un expert · Audit gratuit inclus</div>
+          </div>
+          <div class="devis-nav">
+            <button class="btn-back" onclick="prevStep(2)">← Retour</button>
+            <button class="btn-next" onclick="nextStep(2)">Dernière étape <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <div class="step-content" id="step3">
+          <div class="step-title">Vos coordonnées</div>
+          <div class="step-desc">Un expert P.R.T.S. vous contacte sous 24h avec une proposition personnalisée.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-field"><label>Prénom *</label><input type="text" id="q_prenom" placeholder="Jean"/></div>
+            <div class="form-field"><label>Nom *</label><input type="text" id="q_nom" placeholder="Dupont"/></div>
+          </div>
+          <div class="form-field"><label>Email professionnel *</label><input type="email" id="q_email" placeholder="vous@entreprise.fr"/></div>
+          <div class="form-field"><label>Téléphone</label><input type="tel" id="q_tel" placeholder="+33 6 00 00 00 00"/></div>
+          <div class="form-field"><label>Entreprise</label><input type="text" id="q_company" placeholder="Votre société"/></div>
+          <div class="form-field"><label>Message complémentaire</label><textarea id="q_msg" rows="3" placeholder="Précisions sur votre situation, contraintes particulières…"></textarea></div>
+          <div class="devis-nav">
+            <button class="btn-back" onclick="prevStep(3)">← Retour</button>
+            <button class="btn-next" onclick="submitDevis()" id="submitDevisBtn">Envoyer ma demande ✓</button>
+          </div>
+        </div>
+
+        <!-- SUCCÈS -->
+        <div class="step-content" id="stepSuccess">
+          <div class="success-screen">
+            <div style="font-size:3rem;margin-bottom:20px;">✅</div>
+            <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;color:#fff;margin-bottom:12px;">Demande envoyée !</h2>
+            <p style="font-size:.9rem;color:#9090b0;line-height:1.7;margin-bottom:28px;">Un expert P.R.T.S. vous contactera sous <strong style="color:#fff;">24 heures ouvrées</strong> avec une proposition adaptée à votre situation.</p>
+            <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px;margin-bottom:24px;font-size:.85rem;color:#34d399;">En attendant, faites notre quiz de maturité cyber — gratuit et anonyme.</div>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <a href="quiz.html" class="btn btn-primary"><span>Faire le quiz</span></a>
+              <a href="../index.html" class="btn btn-ghost">Retour à l'accueil</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p> Protèger, Rechercher,<br>Traquer et Sécuriser</p></div>
+      <div class="footer-links"><a href="../index.html">Accueil</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a></div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script>
+    var selected = new Set();
+    function toggleOption(btn, val) {
+      if (selected.has(val)) { selected.delete(val); btn.classList.remove('selected'); }
+      else { selected.add(val); btn.classList.add('selected'); }
+    }
+
+    function setStep(n) {
+      [1,2,3].forEach(function(i) {
+        document.getElementById('step'+i).classList.remove('active');
+        document.getElementById('s'+i).classList.remove('active','done');
+        if (i < n) { document.getElementById('s'+i).classList.add('done'); document.getElementById('s'+i).querySelector('.step-circle').textContent = '✓'; }
+        else if (i === n) { document.getElementById('s'+i).classList.add('active'); }
+        if (i < 3) document.getElementById('l'+i).classList.toggle('done', i < n);
+      });
+      document.getElementById('step'+n).classList.add('active');
+    }
+
+    function nextStep(cur) {
+      if (cur === 1 && selected.size === 0) { alert('Sélectionnez au moins un besoin.'); return; }
+      if (cur < 3) setStep(cur + 1);
+    }
+    function prevStep(cur) { if (cur > 1) setStep(cur - 1); }
+
+    var priceMap = {
+      audit: {1:300,10:450,50:600,250:900,500:1200},
+      incident: {1:500,10:800,50:1200,250:2000,500:3500},
+      formation: {1:250,10:350,50:600,250:900,500:1500},
+      conformite: {1:400,10:600,50:900,250:1500,500:2500},
+      pentest: {1:400,10:600,50:900,250:1500,500:2500},
+      siem: {1:400,10:600,50:900,250:1500,500:2500},
+    };
+
+    function updateEstimate() {
+      var size = document.getElementById('q_size').value;
+      var sector = document.getElementById('q_sector').value;
+      if (!size || selected.size === 0) { document.getElementById('estimateBox').style.display='none'; return; }
+      var total = 0;
+      selected.forEach(function(s) {
+        var map = priceMap[s] || {};
+        total += map[size] || 500;
+      });
+      if (sector === 'sante' || sector === 'finance') total = Math.round(total * 1.2);
+      if (sector === 'education') total = Math.round(total * 0.8);
+      document.getElementById('estimateBox').style.display = 'block';
+      document.getElementById('estPrice').textContent = total.toLocaleString('fr-FR') + ' €';
+    }
+
+    function submitDevis() {
+      var email = document.getElementById('q_email').value;
+      var prenom = document.getElementById('q_prenom').value;
+      if (!email || !prenom) { alert('Veuillez remplir au moins votre prénom et votre email.'); return; }
+      var btn = document.getElementById('submitDevisBtn');
+      btn.disabled = true;
+      btn.textContent = 'Envoi…';
+      setTimeout(function() {
+        [1,2,3].forEach(function(i) {
+          document.getElementById('step'+i).classList.remove('active');
+          document.getElementById('s'+i).classList.remove('active');
+          document.getElementById('s'+i).classList.add('done');
+          document.getElementById('s'+i).querySelector('.step-circle').textContent = '✓';
+        });
+        document.getElementById('stepSuccess').classList.add('active');
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

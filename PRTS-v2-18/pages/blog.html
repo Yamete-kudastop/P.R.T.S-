@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Cybersécurité | P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/extras.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .reveal{opacity:0;transform:translateY(20px);}
+  </style>
+</head>
+<body class="service-page">
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="quiz.html">Quiz cyber</a></li>
+        <li><a href="contact.html" class="nav-cta">Nous contacter</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="tarifs.html">Tarifs</a><a href="quiz.html">Quiz</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Barre de progression lecture -->
+  <div id="readingBar" style="position:fixed;top:0;left:0;z-index:99999;height:3px;width:0%;background:linear-gradient(90deg,#3730a3,#818cf8,#a78bfa);transition:width .1s linear;"></div>
+  <script>
+    window.addEventListener('scroll', function() {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight * 100) : 0;
+      document.getElementById('readingBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+
+  <!-- HERO -->
+  <section class="svc-hero">
+    <div class="svc-hero-bg"></div>
+    <div class="svc-hero-content" style="max-width:760px;text-align:center;margin:0 auto;">
+      <div class="svc-breadcrumb" style="justify-content:center;"><a href="../index.html">P.R.T.S.</a><span>/</span><span class="active">Blog</span></div>
+      <h1 class="svc-title" style="text-align:center;">Expertise &<br><em>actualité cyber</em></h1>
+      <p class="svc-subtitle" style="text-align:center;margin:0 auto;">Analyses techniques, guides pratiques et alertes sécurité rédigés par nos experts.</p>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section style="background:#080814;">
+    <div class="section-inner">
+
+      <!-- Article 1 — Featured -->
+      <article class="blog-article-full reveal">
+        <div class="baf-meta">
+          <span class="blog-tag red">Alerte</span>
+          <span class="blog-date">24 mars 2025</span>
+          <span class="blog-read">8 min de lecture</span>
+        </div>
+        <h2 class="baf-title">Comment fonctionne une attaque ransomware en 2025 — et comment s'en protéger</h2>
+        <p class="baf-intro">Les ransomwares ont radicalement évolué. En 2025, ils ne chiffrent plus simplement vos fichiers : ils exfiltrent vos données, menacent vos clients et ciblent les sauvegardes. Voici l'anatomie complète d'une attaque moderne et les défenses qui fonctionnent vraiment.</p>
+
+        <!-- SVG capture : Kill chain -->
+        <div class="blog-visual">
+          <svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <rect width="860" height="200" fill="#0d0d22" rx="12"/>
+            <text x="20" y="24" font-size="8" fill="#818cf8" font-family="monospace">Anatomie d'une attaque ransomware moderne — Kill chain 2025</text>
+            <!-- Steps -->
+            <!-- 1 Initial access -->
+            <rect x="16" y="38" width="110" height="60" rx="8" fill="#1a1a40" stroke="#3730a3" stroke-width="1"/>
+            <text x="71" y="58" font-size="7" fill="#a5b4fc" text-anchor="middle">Accès initial</text>
+            <text x="71" y="70" font-size="6" fill="#555" text-anchor="middle">Phishing email</text>
+            <text x="71" y="81" font-size="6" fill="#555" text-anchor="middle">Vuln publique</text>
+            <text x="71" y="92" font-size="6" fill="#555" text-anchor="middle">Credential stuffing</text>
+            <!-- arrow -->
+            <line x1="126" y1="68" x2="144" y2="68" stroke="#3730a3" stroke-width="1.5" marker-end="url(#ba)"/>
+            <!-- 2 Persistence -->
+            <rect x="144" y="38" width="110" height="60" rx="8" fill="#1a1a40" stroke="#4338ca" stroke-width="1"/>
+            <text x="199" y="58" font-size="7" fill="#a5b4fc" text-anchor="middle">Persistance</text>
+            <text x="199" y="70" font-size="6" fill="#555" text-anchor="middle">Backdoor C2</text>
+            <text x="199" y="81" font-size="6" fill="#555" text-anchor="middle">Cobalt Strike</text>
+            <text x="199" y="92" font-size="6" fill="#555" text-anchor="middle">Scheduled tasks</text>
+            <line x1="254" y1="68" x2="272" y2="68" stroke="#4338ca" stroke-width="1.5" marker-end="url(#ba)"/>
+            <!-- 3 Lateral movement -->
+            <rect x="272" y="38" width="120" height="60" rx="8" fill="#1a1a40" stroke="#6366f1" stroke-width="1"/>
+            <text x="332" y="58" font-size="7" fill="#a5b4fc" text-anchor="middle">Mouvement latéral</text>
+            <text x="332" y="70" font-size="6" fill="#555" text-anchor="middle">Pass-the-hash</text>
+            <text x="332" y="81" font-size="6" fill="#555" text-anchor="middle">BloodHound AD</text>
+            <text x="332" y="92" font-size="6" fill="#555" text-anchor="middle">Mimikatz</text>
+            <line x1="392" y1="68" x2="410" y2="68" stroke="#6366f1" stroke-width="1.5" marker-end="url(#ba)"/>
+            <!-- 4 Exfiltration -->
+            <rect x="410" y="38" width="110" height="60" rx="8" fill="#200a0a" stroke="#dc2626" stroke-width="1"/>
+            <text x="465" y="58" font-size="7" fill="#fca5a5" text-anchor="middle">Exfiltration</text>
+            <text x="465" y="70" font-size="6" fill="#888" text-anchor="middle">Données volées</text>
+            <text x="465" y="81" font-size="6" fill="#888" text-anchor="middle">Double extorsion</text>
+            <text x="465" y="92" font-size="6" fill="#888" text-anchor="middle">Menace de fuite</text>
+            <line x1="520" y1="68" x2="538" y2="68" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ba)"/>
+            <!-- 5 Encryption -->
+            <rect x="538" y="38" width="110" height="60" rx="8" fill="#200a0a" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="593" y="58" font-size="7" fill="#fca5a5" text-anchor="middle">Chiffrement</text>
+            <text x="593" y="70" font-size="6" fill="#888" text-anchor="middle">AES-256 / RSA</text>
+            <text x="593" y="81" font-size="6" fill="#888" text-anchor="middle">Shadow copies</text>
+            <text x="593" y="92" font-size="6" fill="#888" text-anchor="middle">supprimées</text>
+            <line x1="648" y1="68" x2="666" y2="68" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ba)"/>
+            <!-- 6 Ransom demand -->
+            <rect x="666" y="38" width="174" height="60" rx="8" fill="#200a0a" stroke="#f87171" stroke-width="1.5"/>
+            <text x="753" y="58" font-size="7" fill="#fca5a5" text-anchor="middle">Rançon</text>
+            <text x="753" y="70" font-size="6" fill="#888" text-anchor="middle">Note déposée</text>
+            <text x="753" y="81" font-size="6" fill="#888" text-anchor="middle">50K–5M€ BTC</text>
+            <text x="753" y="92" font-size="6" fill="#888" text-anchor="middle">Délai 72–96h</text>
+
+            <defs><marker id="ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+            <!-- Defense labels below -->
+            <text x="71" y="125" font-size="6" fill="#34d399" text-anchor="middle">✓ Formation phishing</text>
+            <text x="199" y="125" font-size="6" fill="#34d399" text-anchor="middle">✓ EDR comportemental</text>
+            <text x="332" y="125" font-size="6" fill="#34d399" text-anchor="middle">✓ Zero Trust + MFA</text>
+            <text x="465" y="125" font-size="6" fill="#fbbf24" text-anchor="middle">⚠ DLP + monitoring</text>
+            <text x="593" y="125" font-size="6" fill="#fbbf24" text-anchor="middle">⚠ Sauvegardes 3-2-1</text>
+            <text x="753" y="125" font-size="6" fill="#f87171" text-anchor="middle">✗ PRA / Assurance cyber</text>
+            <line x1="16" y1="110" x2="840" y2="110" stroke="#1e1e40" stroke-width="0.5"/>
+            <text x="20" y="145" font-size="8" fill="#555" font-style="italic">Durée typique : 3 jours (accès) → 2 semaines (mouvement) → quelques heures (chiffrement)</text>
+            <text x="20" y="162" font-size="7" fill="#3730a3">P.R.T.S. intervient à chaque étape : formation, EDR, audit, détection, réponse</text>
+          </svg>
+        </div>
+
+        <div class="baf-body">
+          <h3>Phase 1 : L'accès initial — là où tout commence</h3>
+          <p>Dans 91% des cas, un ransomware entre via un email de phishing ou via l'exploitation d'une vulnérabilité sur un service exposé (VPN, RDP, serveur web). La fameuse "pièce jointe malveillante" reste redoutablement efficace car les filtres anti-spam n'attrapent pas tout, et les utilisateurs non formés cliquent.</p>
+          <p><strong>Ce que nous observons en 2025 :</strong> les attaquants achètent des accès initiaux sur des forums underground (le marché des "Initial Access Brokers"). Votre réseau peut être compromis sans que vous le sachiez, en attente d'être vendu au plus offrant.</p>
+
+          <h3>Phase 2-3 : L'invisibilité — la phase la plus dangereuse</h3>
+          <p>Une fois à l'intérieur, l'attaquant prend son temps. La durée médiane de présence avant déclenchement est de <strong>11 jours</strong>, parfois plusieurs semaines. Il cartographie votre réseau (BloodHound pour Active Directory), escalade ses privilèges, désactive les sauvegardes et prépare l'exfiltration.</p>
+
+          <div class="blog-callout warning">
+            <strong>⚠ Double extorsion :</strong> depuis 2022, les groupes comme LockBit, BlackCat et Royal volent systématiquement vos données AVANT de chiffrer. Même si vous avez des sauvegardes, vous êtes sous pression : payer ou voir vos données client publiées.
+          </div>
+
+          <h3>Comment se protéger réellement ?</h3>
+          <p>La protection contre un ransomware n'est pas un produit, c'est une stratégie en couches. Voici les mesures qui font vraiment la différence :</p>
+          <ul class="blog-list">
+            <li><strong>Formation phishing régulière</strong> — avec simulations mensuelles, pas des présentations annuelles</li>
+            <li><strong>EDR avec détection comportementale</strong> — pas un simple antivirus signature qui rate les attaques fileless</li>
+            <li><strong>MFA partout</strong> — en particulier sur les accès distants (VPN, RDP, M365)</li>
+            <li><strong>Sauvegardes 3-2-1 hors ligne</strong> — une copie immuable que le ransomware ne peut pas atteindre</li>
+            <li><strong>Segmentation réseau</strong> — limiter la propagation latérale en cas de compromission</li>
+          </ul>
+        </div>
+        <div class="baf-footer">
+          <a href="contact.html" class="baf-cta">Évaluez votre exposition →</a>
+          <a href="quiz.html" class="baf-cta-ghost">Faire le quiz cyber →</a>
+        </div>
+      </article>
+
+      <!-- Séparateur -->
+      <hr class="blog-sep"/>
+
+      <!-- Article 2 -->
+      <article class="blog-article-full reveal">
+        <div class="baf-meta">
+          <span class="blog-tag blue">Guide</span>
+          <span class="blog-date">15 mars 2025</span>
+          <span class="blog-read">5 min de lecture</span>
+        </div>
+        <h2 class="baf-title">NIS2 : ce qui change concrètement pour votre entreprise en 2025</h2>
+        <p class="baf-intro">La directive NIS2 est en vigueur depuis octobre 2024. Des milliers d'entreprises françaises sont concernées sans le savoir. Voici ce que vous devez faire, maintenant, pour éviter les sanctions.</p>
+
+        <div class="blog-visual">
+          <svg viewBox="0 0 860 180" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <rect width="860" height="180" fill="#0d0d22" rx="12"/>
+            <text x="20" y="24" font-size="8" fill="#818cf8" font-family="monospace">NIS2 — Qui est concerné et quelles obligations ?</text>
+            <!-- Categories -->
+            <rect x="16" y="38" width="260" height="120" rx="8" fill="#12122e" stroke="#3730a3" stroke-width="1"/>
+            <text x="146" y="56" font-size="8" fill="#a5b4fc" text-anchor="middle" font-weight="bold">Entités essentielles</text>
+            <text x="146" y="70" font-size="6.5" fill="#555" text-anchor="middle">&gt; 250 personnes OU CA &gt; 50M€</text>
+            <text x="30" y="87" font-size="6.5" fill="#aaa">• Énergie, transport, eau</text>
+            <text x="30" y="100" font-size="6.5" fill="#aaa">• Santé, banques, infrastructures</text>
+            <text x="30" y="113" font-size="6.5" fill="#aaa">• Infrastructure numérique</text>
+            <text x="30" y="126" font-size="6.5" fill="#aaa">• Administrations publiques</text>
+            <rect x="30" y="136" width="80" height="14" rx="4" fill="#7c2d12"/>
+            <text x="70" y="146" font-size="6" fill="#fca5a5" text-anchor="middle">Amendes &lt; 10M€ ou 2%</text>
+
+            <rect x="290" y="38" width="280" height="120" rx="8" fill="#12122e" stroke="#4338ca" stroke-width="1"/>
+            <text x="430" y="56" font-size="8" fill="#a5b4fc" text-anchor="middle" font-weight="bold">Entités importantes</text>
+            <text x="430" y="70" font-size="6.5" fill="#555" text-anchor="middle">&gt; 50 personnes OU CA &gt; 10M€</text>
+            <text x="304" y="87" font-size="6.5" fill="#aaa">• Services postaux et livraison</text>
+            <text x="304" y="100" font-size="6.5" fill="#aaa">• Gestion des déchets</text>
+            <text x="304" y="113" font-size="6.5" fill="#aaa">• Fabrication, chimie, alimentaire</text>
+            <text x="304" y="126" font-size="6.5" fill="#aaa">• Fournisseurs numériques, SaaS</text>
+            <rect x="304" y="136" width="80" height="14" rx="4" fill="#713f12"/>
+            <text x="344" y="146" font-size="6" fill="#fde68a" text-anchor="middle">Amendes &lt; 7M€ ou 1.4%</text>
+
+            <rect x="584" y="38" width="260" height="120" rx="8" fill="#052e16" stroke="#059669" stroke-width="1"/>
+            <text x="714" y="56" font-size="8" fill="#34d399" text-anchor="middle" font-weight="bold">Ce que vous devez faire</text>
+            <text x="598" y="73" font-size="6.5" fill="#aaa">✓ Politique de sécurité documentée</text>
+            <text x="598" y="87" font-size="6.5" fill="#aaa">✓ Gestion des risques cyber</text>
+            <text x="598" y="101" font-size="6.5" fill="#aaa">✓ Notification incidents 24h/72h</text>
+            <text x="598" y="115" font-size="6.5" fill="#aaa">✓ Sécurité chaîne d'approvisionnement</text>
+            <text x="598" y="129" font-size="6.5" fill="#aaa">✓ Formation des dirigeants</text>
+            <rect x="598" y="136" width="80" height="14" rx="4" fill="#064e3b"/>
+            <text x="638" y="146" font-size="6" fill="#34d399" text-anchor="middle">P.R.T.S. peut vous aider</text>
+          </svg>
+        </div>
+
+        <div class="baf-body">
+          <h3>Êtes-vous concerné ? Probablement oui.</h3>
+          <p>NIS2 s'applique à toute entreprise de plus de 50 salariés ou réalisant un chiffre d'affaires supérieur à 10M€ dans 18 secteurs d'activité — et également aux sous-traitants de ces entreprises. Si vous fournissez un service numérique, une prestation informatique, ou si vous travaillez avec des organisations dans la santé, l'énergie ou les transports, vous êtes très probablement dans le périmètre.</p>
+
+          <h3>Les 5 obligations concrètes à mettre en place</h3>
+          <p>La directive NIS2 impose des mesures de sécurité minimales. Voici les 5 que nous recommandons de traiter en priorité :</p>
+          <ul class="blog-list">
+            <li><strong>Analyse de risque documentée</strong> — cartographier vos actifs critiques et les menaces associées</li>
+            <li><strong>Plan de réponse aux incidents</strong> — avec obligation de notification de violation dans les 24h à l'ANSSI</li>
+            <li><strong>Sécurité de la chaîne d'approvisionnement</strong> — évaluer vos sous-traitants et fournisseurs IT</li>
+            <li><strong>Formation des dirigeants</strong> — la direction doit être formée et impliquée dans la gouvernance cyber</li>
+            <li><strong>Cryptographie et chiffrement</strong> — des données en transit et au repos</li>
+          </ul>
+
+          <div class="blog-callout info">
+            <strong>ℹ Délai :</strong> Depuis octobre 2024, les autorités nationales peuvent engager des contrôles et prononcer des sanctions. Ne tardez pas — nous réalisons un gap analysis NIS2 complet avec plan de remédiation priorisé.
+          </div>
+        </div>
+        <div class="baf-footer">
+          <a href="audit.html" class="baf-cta">Voir notre service d'audit RGPD/NIS2 →</a>
+        </div>
+      </article>
+
+      <hr class="blog-sep"/>
+
+      <!-- Article 3 -->
+      <article class="blog-article-full reveal">
+        <div class="baf-meta">
+          <span class="blog-tag purple">Pratique</span>
+          <span class="blog-date">5 mars 2025</span>
+          <span class="blog-read">4 min de lecture</span>
+        </div>
+        <h2 class="baf-title">Les 10 réflexes cybersécurité que tous vos employés devraient avoir</h2>
+        <p class="baf-intro">La majorité des incidents cyber commencent par une erreur humaine. Ces 10 réflexes simples, appliqués par toute votre équipe, réduisent drastiquement votre surface d'attaque sans aucun investissement technologique.</p>
+
+        <div class="baf-body">
+          <div class="blog-tips-grid">
+            <div class="blog-tip">
+              <div class="bt-num">01</div>
+              <h4>Vérifiez l'expéditeur, pas juste le nom</h4>
+              <p>Un email de "Microsoft Support" peut venir de support@micros0ft-help.ru. Cliquez sur le nom d'affichage pour voir l'adresse réelle.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">02</div>
+              <h4>Survolez avant de cliquer</h4>
+              <p>Passez la souris sur un lien sans cliquer. L'URL réelle s'affiche en bas du navigateur. Si ça ne correspond pas au contexte, ne cliquez pas.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">03</div>
+              <h4>Un mot de passe unique par service</h4>
+              <p>Utilisez un gestionnaire (Bitwarden, gratuit et open source). Un seul mot de passe compromis ne doit pas ouvrir tous vos comptes.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">04</div>
+              <h4>Activez le 2FA partout</h4>
+              <p>Surtout sur l'email professionnel, les outils RH et les accès admin. Même si votre mot de passe fuite, l'attaquant ne peut pas entrer sans le deuxième facteur.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">05</div>
+              <h4>Ne branchez pas n'importe quelle clé USB</h4>
+              <p>Les clés USB "trouvées" dans un parking sont une technique d'attaque réelle. Signalez tout dispositif inconnu à l'IT.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">06</div>
+              <h4>Wi-Fi public = VPN obligatoire</h4>
+              <p>Le Wi-Fi d'un hôtel ou d'un aéroport peut être intercepté. Utilisez toujours le VPN professionnel de votre entreprise sur les réseaux publics.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">07</div>
+              <h4>Verrouillez votre écran quand vous partez</h4>
+              <p>Win + L (Windows) ou Cmd + Ctrl + Q (Mac). 30 secondes suffisent à une personne malveillante pour accéder à vos fichiers.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">08</div>
+              <h4>Signalez les comportements suspects</h4>
+              <p>Un ordinateur lent soudainement, un fichier qui a changé de nom, une activité réseau anormale : signalez-le immédiatement à l'IT. Mieux vaut une fausse alerte.</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">09</div>
+              <h4>N'envoyez jamais de données sensibles par email</h4>
+              <p>L'email n'est pas chiffré par défaut. Pour les documents sensibles, utilisez un partage sécurisé (SharePoint, Drive avec lien expirant).</p>
+            </div>
+            <div class="blog-tip">
+              <div class="bt-num">10</div>
+              <h4>Mettez à jour sans attendre</h4>
+              <p>Les mises à jour corrigent des vulnérabilités actives. Les attaquants scannent Internet en permanence à la recherche de systèmes non patchés. Ne reportez pas.</p>
+            </div>
+          </div>
+        </div>
+        <div class="baf-footer">
+          <a href="formation.html" class="baf-cta">Organiser une formation pour votre équipe →</a>
+          <a href="quiz.html" class="baf-cta-ghost">Tester leur niveau →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section style="background:#10102a; border-top:1px solid rgba(255,255,255,.05);">
+    <div class="section-inner" style="max-width:600px; text-align:center; padding:80px 40px;">
+      <span class="section-tag">Restez informé</span>
+      <h2 class="section-title" style="margin:16px 0;">Alertes cyber<br><em>dans votre boîte.</em></h2>
+      <p style="color:#9090b0; margin-bottom:32px;">1 email par mois maximum. Alertes sur les vulnérabilités critiques, guides pratiques et actualités réglementaires.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="votre@email.fr" class="newsletter-input" />
+        <button class="btn btn-primary" onclick="this.innerHTML='<span>Inscrit ✓</span>'">
+          <span>S'inscrire</span>
+        </button>
+      </div>
+      <p style="font-size:.75rem; color:#555; margin-top:12px;">Aucun spam. Désinscription en un clic.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriser</p></div>
+      <div class="footer-links">
+        <a href="../index.html#services">Services</a><a href="tarifs.html">Tarifs</a>
+        <a href="quiz.html">Quiz</a><a href="blog.html">Blog</a>
+        <a href="swm.html">SWM</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secteurs d'activité — P.R.T.S. Cybersécurité</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .sectors-page{padding:120px 24px 80px;min-height:100vh;}
+    .sectors-inner{max-width:1100px;margin:0 auto;}
+    .s-hero{text-align:center;margin-bottom:72px;}
+    .section-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#818cf8;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.2);padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+    h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px;}
+    h1 em{font-style:italic;color:#a78bfa;}
+    .s-hero p{font-size:1rem;color:#9090b0;line-height:1.7;max-width:540px;margin:0 auto;}
+    .sectors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;}
+    .sector-card{background:#12122e;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:20px;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:pointer;}
+    .sector-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.3);}
+    .sc-header{display:flex;align-items:center;gap:16px;}
+    .sc-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .sc-icon svg{width:26px;height:26px;}
+    .sc-name{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;}
+    .sc-tag{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:50px;margin-top:4px;display:inline-block;}
+    .sc-desc{font-size:.88rem;line-height:1.75;color:#9090b0;}
+    .sc-risks{display:flex;flex-direction:column;gap:8px;}
+    .sc-risk-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#818cf8;margin-bottom:4px;}
+    .sc-risk{font-size:.8rem;color:rgba(255,255,255,.6);padding-left:14px;position:relative;}
+    .sc-risk::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#f87171;}
+    .sc-services{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:1px solid rgba(255,255,255,.05);}
+    .sc-service{font-size:.72rem;font-weight:600;color:#818cf8;background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.15);padding:4px 12px;border-radius:50px;}
+    .sc-stat{display:flex;align-items:baseline;gap:8px;padding:14px 0;border-top:1px solid rgba(255,255,255,.05);}
+    .sc-stat-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;}
+    .sc-stat-label{font-size:.78rem;color:#9090b0;}
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="sectors-page">
+    <div class="sectors-inner">
+      <div class="s-hero">
+        <span class="section-tag">Expertise sectorielle</span>
+        <h1>Votre secteur,<br><em>nos solutions.</em></h1>
+        <p>Chaque secteur a ses propres risques, ses propres réglementations et ses propres actifs à protéger. P.R.T.S. adapte son approche à votre réalité métier.</p>
+      </div>
+
+      <div class="sectors-grid">
+
+        <div class="sector-card" style="border-color:rgba(52,211,153,.15);" onclick="location='contact.html'">
+          <div class="sc-header">
+            <div class="sc-icon" style="background:rgba(52,211,153,.1);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div>
+              <div class="sc-name">Santé & Médical</div>
+              <span class="sc-tag" style="background:rgba(52,211,153,.08);color:#34d399;border:1px solid rgba(52,211,153,.2);">Secteur critique NIS2</span>
+            </div>
+          </div>
+          <p class="sc-desc">Cliniques, cabinets médicaux, EHPAD, pharmacies et hôpitaux sont les cibles les plus rentables pour les ransomwares. Les données de santé valent 10x plus que les données bancaires sur le dark web.</p>
+          <div class="sc-risks">
+            <div class="sc-risk-title">Risques spécifiques</div>
+            <div class="sc-risk">Ransomware sur les systèmes DPI / PACS</div>
+            <div class="sc-risk">Violation RGPD données de santé (catégorie sensible)</div>
+            <div class="sc-risk">Accès non autorisé aux dossiers patients</div>
+          </div>
+          <div class="sc-stat"><span class="sc-stat-num" style="color:#34d399;">+150%</span><span class="sc-stat-label">d'attaques sur le secteur santé en 3 ans</span></div>
+          <div class="sc-services"><span class="sc-service">Audit RGPD santé</span><span class="sc-service">Pentest DPI</span><span class="sc-service">PRA clinique</span><span class="sc-service">NIS2</span></div>
+        </div>
+
+        <div class="sector-card" style="border-color:rgba(251,191,36,.15);" onclick="location='contact.html'">
+          <div class="sc-header">
+            <div class="sc-icon" style="background:rgba(251,191,36,.1);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="sc-name">PME & Commerce</div>
+              <span class="sc-tag" style="background:rgba(251,191,36,.08);color:#fbbf24;border:1px solid rgba(251,191,36,.2);">Cœur de cible</span>
+            </div>
+          </div>
+          <p class="sc-desc">60% des cyberattaques visent les PME de moins de 250 salariés. Moins bien protégées que les grandes entreprises, mais avec des données et des accès tout aussi intéressants pour les attaquants.</p>
+          <div class="sc-risks">
+            <div class="sc-risk-title">Risques spécifiques</div>
+            <div class="sc-risk">Fraude au président / BEC (Business Email Compromise)</div>
+            <div class="sc-risk">Ransomware sur serveurs de fichiers</div>
+            <div class="sc-risk">Phishing ciblé sur la comptabilité</div>
+          </div>
+          <div class="sc-stat"><span class="sc-stat-num" style="color:#fbbf24;">60%</span><span class="sc-stat-label">des PME attaquées déposent le bilan dans les 18 mois</span></div>
+          <div class="sc-services"><span class="sc-service">Pack Essentiel</span><span class="sc-service">Pack Avancé</span><span class="sc-service">Formation</span><span class="sc-service">PRA</span></div>
+        </div>
+
+        <div class="sector-card" style="border-color:rgba(14,165,233,.15);" onclick="location='contact.html'">
+          <div class="sc-header">
+            <div class="sc-icon" style="background:rgba(14,165,233,.1);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <div class="sc-name">Collectivités & Public</div>
+              <span class="sc-tag" style="background:rgba(14,165,233,.08);color:#38bdf8;border:1px solid rgba(14,165,233,.2);">Entité essentielle NIS2</span>
+            </div>
+          </div>
+          <p class="sc-desc">Mairies, régions, établissements publics : les collectivités sont des cibles de choix car leurs systèmes sont souvent anciens et peu maintenus, et les rançons sont élevées car les services publics ne peuvent pas s'arrêter.</p>
+          <div class="sc-risks">
+            <div class="sc-risk-title">Risques spécifiques</div>
+            <div class="sc-risk">Systèmes legacy non patchés depuis des années</div>
+            <div class="sc-risk">Attaques sur les services publics (état civil, paiement)</div>
+            <div class="sc-risk">Exfiltration de données citoyens</div>
+          </div>
+          <div class="sc-stat"><span class="sc-stat-num" style="color:#38bdf8;">1 sur 3</span><span class="sc-stat-label">collectivités françaises attaquées en 2024</span></div>
+          <div class="sc-services"><span class="sc-service">Audit NIS2</span><span class="sc-service">Homologation</span><span class="sc-service">SIEM</span><span class="sc-service">Formation élus</span></div>
+        </div>
+
+        <div class="sector-card" style="border-color:rgba(129,140,248,.15);" onclick="location='contact.html'">
+          <div class="sc-header">
+            <div class="sc-icon" style="background:rgba(129,140,248,.1);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div>
+              <div class="sc-name">IT & Numérique</div>
+              <span class="sc-tag" style="background:rgba(129,140,248,.08);color:#818cf8;border:1px solid rgba(129,140,248,.2);">Fournisseur critique</span>
+            </div>
+          </div>
+          <p class="sc-desc">ESN, éditeurs de logiciels, hébergeurs, SaaS : les prestataires IT sont des cibles stratégiques car compromettre un fournisseur donne accès à tous ses clients (attaque supply chain).</p>
+          <div class="sc-risks">
+            <div class="sc-risk-title">Risques spécifiques</div>
+            <div class="sc-risk">Attaque supply chain via mises à jour logicielles</div>
+            <div class="sc-risk">Compromission des accès clients (MSP)</div>
+            <div class="sc-risk">Vol de code source et propriété intellectuelle</div>
+          </div>
+          <div class="sc-stat"><span class="sc-stat-num" style="color:#818cf8;">245%</span><span class="sc-stat-label">hausse des attaques supply chain en 2024</span></div>
+          <div class="sc-services"><span class="sc-service">Pentest API</span><span class="sc-service">Revue de code</span><span class="sc-service">SWM</span><span class="sc-service">Audit AWS/Azure</span></div>
+        </div>
+
+        <div class="sector-card" style="border-color:rgba(248,113,113,.15);" onclick="location='contact.html'">
+          <div class="sc-header">
+            <div class="sc-icon" style="background:rgba(248,113,113,.1);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <div class="sc-name">Industrie & Manufacturing</div>
+              <span class="sc-tag" style="background:rgba(248,113,113,.08);color:#f87171;border:1px solid rgba(248,113,113,.2);">OT / IT convergence</span>
+            </div>
+          </div>
+          <p class="sc-desc">La convergence IT/OT (informatique industrielle) crée de nouveaux vecteurs d'attaque. Un ransomware sur un réseau industriel peut arrêter une chaîne de production et coûter des millions par heure d'arrêt.</p>
+          <div class="sc-risks">
+            <div class="sc-risk-title">Risques spécifiques</div>
+            <div class="sc-risk">SCADA et systèmes ICS non isolés du réseau IT</div>
+            <div class="sc-risk">Equipements industriels avec firmware obsolète</div>
+            <div class="sc-risk">Arrêt de production : coût de 50K–500K€/heure</div>
+          </div>
+          <div class="sc-stat"><span class="sc-stat-num" style="color:#f87171;">4,5M€</span><span class="sc-stat-label">coût moyen d'un incident industriel en France</span></div>
+          <div class="sc-services"><span class="sc-service">Audit OT/IT</span><span class="sc-service">Segmentation</span><span class="sc-service">PCA prod</span><span class="sc-service">SIEM</span></div>
+        </div>
+
+        <div class="sector-card" style="border-color:rgba(167,139,250,.15);" onclick="location='contact.html'">
+          <div class="sc-header">
+            <div class="sc-icon" style="background:rgba(167,139,250,.1);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </div>
+            <div>
+              <div class="sc-name">Éducation & Associations</div>
+              <span class="sc-tag" style="background:rgba(167,139,250,.08);color:#a78bfa;border:1px solid rgba(167,139,250,.2);">Budget contraint</span>
+            </div>
+          </div>
+          <p class="sc-desc">Universités, lycées, associations : des données sensibles en grande quantité (mineurs, situations personnelles), des budgets limités et des systèmes souvent hétérogènes. Nos offres sont adaptées à ces contraintes.</p>
+          <div class="sc-risks">
+            <div class="sc-risk-title">Risques spécifiques</div>
+            <div class="sc-risk">Données de mineurs (protection renforcée RGPD)</div>
+            <div class="sc-risk">Ransomware sur serveurs pédagogiques</div>
+            <div class="sc-risk">Accès non contrôlés (étudiants, bénévoles)</div>
+          </div>
+          <div class="sc-stat"><span class="sc-stat-num" style="color:#a78bfa;">Pack Base</span><span class="sc-stat-label">dès 250€ — adapté aux budgets associatifs</span></div>
+          <div class="sc-services"><span class="sc-service">Pack Base</span><span class="sc-service">Formation</span><span class="sc-service">Audit RGPD</span><span class="sc-service">Sensibilisation</span></div>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:64px;padding:48px;background:#12122e;border-radius:20px;border:1px solid rgba(129,140,248,.15);">
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.8rem;color:#fff;margin-bottom:12px;">Votre secteur n'est pas listé ?</h2>
+        <p style="color:#9090b0;font-size:.95rem;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">P.R.T.S. intervient dans tous les secteurs. Contactez-nous pour un échange sur vos risques spécifiques.</p>
+        <a href="contact.html" class="btn btn-primary"><span>Discuter de mon secteur</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriseré</p></div>
+      <div class="footer-links">
+        <a href="../index.html#services">Services</a><a href="tarifs.html">Tarifs</a>
+        <a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réponse aux Incidents | P.R.T.S.</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/service.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html,body{background:#080814;color:#fff;}
+    .reveal{opacity:0;transform:translateY(20px);}
+  </style>
+</head>
+<body class="service-page">
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-badge">P.R.T.S.</span><span class="logo-sub">Cybersécurité</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">← Accueil</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Nous contacter</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">← Accueil</a><a href="../index.html#services">Services</a><a href="contact.html">Nous contacter</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="svc-hero" style="--hero-color:#dc2626; --hero-glow:rgba(220,38,38,0.2);">
+    <div class="svc-hero-bg" style="background:radial-gradient(ellipse 70% 50% at 50% -5%, rgba(220,38,38,0.2) 0%, transparent 70%)"></div>
+    <div class="svc-hero-content">
+      <div class="svc-breadcrumb">
+        <a href="../index.html">P.R.T.S.</a><span>/</span>
+        <a href="../index.html#services">Services</a><span>/</span>
+        <span class="active">Réponse aux Incidents</span>
+      </div>
+      <div class="svc-icon-big" style="background:rgba(220,38,38,0.12);border-color:rgba(220,38,38,0.3);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.5" width="36" height="36"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h1 class="svc-title">Réponse aux<br><em style="color:#f87171">Incidents</em></h1>
+      <p class="svc-subtitle">Quand une cyberattaque frappe, chaque minute compte. Notre équipe d'intervention intervient en moins d'une heure, 24h/24 et 7j/7, pour contenir la menace, analyser son origine et remettre votre infrastructure en état opérationnel.</p>
+      <div class="svc-hero-tags" style="--tag-color:#dc2626;--tag-bg:rgba(220,38,38,0.1);--tag-border:rgba(220,38,38,0.25);--tag-text:#fca5a5;">
+        <span>Astreinte 24/7</span><span>Forensics</span><span>Confinement</span><span>PRA/PCA</span><span>Threat Hunting</span><span>Rapport d'incident</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE PROCESS -->
+  <section class="svc-process">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag" style="color:#f87171;background:rgba(220,38,38,0.08);border-color:rgba(220,38,38,0.2);">Notre processus</span>
+        <h2 class="section-title">De l'alerte à la<br><em>remédiation complète.</em></h2>
+        <p class="section-desc">Un protocole éprouvé en 6 phases, conforme au cadre NIST IR, pour une réponse méthodique et documentée.</p>
+      </div>
+      <div class="process-timeline reveal">
+        <div class="ptl-step">
+          <div class="ptl-icon" style="background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.3);">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#f87171" stroke-width="1.5" width="20" height="20"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <span class="ptl-num">01</span>
+          <h4>Alerte &amp; Triage</h4>
+          <p>Réception de l'alerte, qualification initiale de l'incident, activation de l'équipe d'astreinte.</p>
+          <span class="ptl-time">≤ 15 min</span>
+        </div>
+        <div class="ptl-arrow">→</div>
+        <div class="ptl-step">
+          <div class="ptl-icon" style="background:rgba(251,191,36,0.15);border-color:rgba(251,191,36,0.3);">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#fbbf24" stroke-width="1.5" width="20" height="20"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <span class="ptl-num">02</span>
+          <h4>Identification</h4>
+          <p>Analyse des logs, timeline d'attaque, identification des systèmes compromis et vecteur d'entrée.</p>
+          <span class="ptl-time">≤ 1 heure</span>
+        </div>
+        <div class="ptl-arrow">→</div>
+        <div class="ptl-step">
+          <div class="ptl-icon" style="background:rgba(234,88,12,0.15);border-color:rgba(234,88,12,0.3);">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#fb923c" stroke-width="1.5" width="20" height="20"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <span class="ptl-num">03</span>
+          <h4>Confinement</h4>
+          <p>Isolation des machines compromises, blocage des communications C2, préservation des preuves.</p>
+          <span class="ptl-time">≤ 2 heures</span>
+        </div>
+        <div class="ptl-arrow">→</div>
+        <div class="ptl-step">
+          <div class="ptl-icon" style="background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.3);">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#a78bfa" stroke-width="1.5" width="20" height="20"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </div>
+          <span class="ptl-num">04</span>
+          <h4>Éradication</h4>
+          <p>Suppression des malwares, backdoors et persistances. Correction des vulnérabilités exploitées.</p>
+          <span class="ptl-time">4–24 heures</span>
+        </div>
+        <div class="ptl-arrow">→</div>
+        <div class="ptl-step">
+          <div class="ptl-icon" style="background:rgba(14,165,233,0.15);border-color:rgba(14,165,233,0.3);">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#38bdf8" stroke-width="1.5" width="20" height="20"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <span class="ptl-num">05</span>
+          <h4>Restauration</h4>
+          <p>Remise en production progressive, vérification des sauvegardes, tests de fonctionnement.</p>
+          <span class="ptl-time">Variable</span>
+        </div>
+        <div class="ptl-arrow">→</div>
+        <div class="ptl-step">
+          <div class="ptl-icon" style="background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.3);">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#34d399" stroke-width="1.5" width="20" height="20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="ptl-num">06</span>
+          <h4>Rapport &amp; Lessons</h4>
+          <p>Rapport d'incident complet, recommandations, plan de renforcement et retour d'expérience.</p>
+          <span class="ptl-time">48–72h après</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="svc-solutions">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag" style="color:#f87171;background:rgba(220,38,38,0.08);border-color:rgba(220,38,38,0.2);">Nos outils d'intervention</span>
+        <h2 class="section-title">Une investigation<br><em>rigoureuse.</em></h2>
+      </div>
+
+      <!-- Forensics -->
+      <div class="svc-solution-block reveal">
+        <div class="sol-text">
+          <div class="sol-num" style="background:linear-gradient(135deg,#dc2626,#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">01</div>
+          <h3>Forensics numérique</h3>
+          <p>Notre analyse forensique collecte et préserve les artefacts numériques selon des chaînes de preuve rigoureuses. Nous reconstituons l'intégralité de la chronologie d'attaque depuis le premier point de compromission.</p>
+          <ul class="sol-list">
+            <li>Acquisition de mémoire vive (RAM dump) en live</li>
+            <li>Analyse des artefacts Windows/Linux (prefetch, registry, logs)</li>
+            <li>Reconstruction de la timeline d'attaque minute par minute</li>
+            <li>Identification du patient zéro et du vecteur initial</li>
+            <li>Rapport forensique opposable</li>
+          </ul>
+        </div>
+        <div class="sol-visual">
+          <div class="mock-browser">
+            <div class="mock-bar"><div class="mock-dots"><span></span><span></span><span></span></div><div class="mock-url">forensics-analyst / timeline</div></div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" width="100%">
+                <rect width="480" height="300" fill="#080814"/>
+                <rect width="480" height="38" fill="#0d0d22"/>
+                <text x="16" y="24" font-size="10" fill="#fff" font-weight="bold">Forensics — Reconstitution d'attaque</text>
+                <text x="16" y="34" font-size="7" fill="#555">WORKSTATION-047 · Incident #IR-2025-0312</text>
+                <!-- Timeline vertical -->
+                <line x1="60" y1="48" x2="60" y2="290" stroke="#1e1e40" stroke-width="1.5"/>
+                <!-- Events -->
+                <!-- Event 1 -->
+                <circle cx="60" cy="64" r="6" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+                <rect x="75" y="54" width="380" height="22" rx="4" fill="#12122e"/>
+                <text x="86" y="68" font-size="7" fill="#aaa">14:21:07</text>
+                <text x="130" y="68" font-size="7" fill="#ddd">Email reçu — phishing@badactor.net · pièce jointe : invoice_2025.xlsm</text>
+                <rect x="430" y="56" width="16" height="10" rx="2" fill="#1e3a5f"/>
+                <text x="438" y="64" font-size="5" fill="#93c5fd" text-anchor="middle">INFO</text>
+                <!-- Event 2 -->
+                <circle cx="60" cy="96" r="6" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+                <rect x="75" y="86" width="380" height="22" rx="4" fill="#1c1200"/>
+                <text x="86" y="100" font-size="7" fill="#aaa">14:23:14</text>
+                <text x="130" y="100" font-size="7" fill="#fde68a">Macro VBA exécutée · PowerShell spawné depuis EXCEL.EXE (PID 4821)</text>
+                <rect x="430" y="88" width="22" height="10" rx="2" fill="#713f12"/>
+                <text x="441" y="96" font-size="5" fill="#fbbf24" text-anchor="middle">WARN</text>
+                <!-- Event 3 -->
+                <circle cx="60" cy="128" r="6" fill="#f87171" stroke="#7f1d1d" stroke-width="2"/>
+                <rect x="75" y="118" width="380" height="22" rx="4" fill="#1a0808"/>
+                <text x="86" y="132" font-size="7" fill="#aaa">14:25:02</text>
+                <text x="130" y="132" font-size="7" fill="#fca5a5">Connexion sortante : 185.220.101.47:443 (TOR exit) · cobalt_strike C2 détecté</text>
+                <rect x="430" y="120" width="22" height="10" rx="2" fill="#7c2d12"/>
+                <text x="441" y="128" font-size="5" fill="#fca5a5" text-anchor="middle">CRIT</text>
+                <!-- Event 4 -->
+                <circle cx="60" cy="160" r="6" fill="#f87171" stroke="#7f1d1d" stroke-width="2"/>
+                <rect x="75" y="150" width="380" height="22" rx="4" fill="#1a0808"/>
+                <text x="86" y="164" font-size="7" fill="#aaa">14:26:48</text>
+                <text x="130" y="164" font-size="7" fill="#fca5a5">LSASS.EXE accédé · dump mémoire · 847 hash NTLM extraits (Mimikatz)</text>
+                <rect x="430" y="152" width="22" height="10" rx="2" fill="#7c2d12"/>
+                <text x="441" y="160" font-size="5" fill="#fca5a5" text-anchor="middle">CRIT</text>
+                <!-- Event 5 -->
+                <circle cx="60" cy="192" r="6" fill="#f87171" stroke="#7f1d1d" stroke-width="2"/>
+                <rect x="75" y="182" width="380" height="22" rx="4" fill="#1a0808"/>
+                <text x="86" y="196" font-size="7" fill="#aaa">14:28:03</text>
+                <text x="130" y="196" font-size="7" fill="#fca5a5">2 400+ fichiers chiffrés · extension .locked · ransom note déposée · EDR trigger</text>
+                <rect x="430" y="184" width="22" height="10" rx="2" fill="#7c2d12"/>
+                <text x="441" y="192" font-size="5" fill="#fca5a5" text-anchor="middle">CRIT</text>
+                <!-- Event 6 containment -->
+                <circle cx="60" cy="224" r="7" fill="#34d399" stroke="#065f46" stroke-width="2"/>
+                <rect x="75" y="214" width="380" height="22" rx="4" fill="#052e16"/>
+                <text x="86" y="228" font-size="7" fill="#aaa">14:28:05</text>
+                <text x="130" y="228" font-size="7" fill="#34d399">✓ Machine isolée automatiquement (EDR) · équipe P.R.T.S. alertée · intervention démarrée</text>
+                <rect x="430" y="216" width="22" height="10" rx="2" fill="#064e3b"/>
+                <text x="441" y="224" font-size="5" fill="#34d399" text-anchor="middle">CONT</text>
+                <!-- Event 7 -->
+                <circle cx="60" cy="256" r="6" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+                <rect x="75" y="246" width="380" height="22" rx="4" fill="#0d0d20"/>
+                <text x="86" y="260" font-size="7" fill="#aaa">15:12:00</text>
+                <text x="130" y="260" font-size="7" fill="#a5b4fc">Forensics complet · vecteur identifié · éradication planifiée · rapport en cours</text>
+                <rect x="430" y="248" width="22" height="10" rx="2" fill="#1e1e50"/>
+                <text x="441" y="256" font-size="5" fill="#818cf8" text-anchor="middle">INFO</text>
+                <!-- Vertical connecting lines -->
+                <line x1="60" y1="70" x2="60" y2="90" stroke="#2d2d50" stroke-width="1"/>
+                <line x1="60" y1="102" x2="60" y2="122" stroke="#2d2d50" stroke-width="1"/>
+                <line x1="60" y1="134" x2="60" y2="154" stroke="#dc2626" stroke-width="1"/>
+                <line x1="60" y1="166" x2="60" y2="186" stroke="#dc2626" stroke-width="1"/>
+                <line x1="60" y1="198" x2="60" y2="218" stroke="#dc2626" stroke-width="1"/>
+                <line x1="60" y1="231" x2="60" y2="250" stroke="#34d399" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRA -->
+      <div class="svc-solution-block reverse reveal">
+        <div class="sol-text">
+          <div class="sol-num" style="background:linear-gradient(135deg,#dc2626,#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">02</div>
+          <h3>Plan de Reprise d'Activité (PRA)</h3>
+          <p>Le PRA définit précisément comment et dans quel ordre relancer vos systèmes après un incident. Nous concevons, documentons et testons votre plan pour garantir un RTO (Recovery Time Objective) réaliste et tenu.</p>
+          <ul class="sol-list">
+            <li>Cartographie des dépendances critiques</li>
+            <li>Définition des RTO / RPO par système</li>
+            <li>Stratégies de backup : 3-2-1 chiffré</li>
+            <li>Tests de reprise annuels et simulation d'attaque</li>
+            <li>Procédures d'escalade et d'astreinte documentées</li>
+          </ul>
+          <div class="sol-brands"><span>Veeam</span><span>Zerto</span><span>AWS Backup</span><span>Azure Site Recovery</span></div>
+        </div>
+        <div class="sol-visual">
+          <div class="mock-browser">
+            <div class="mock-bar"><div class="mock-dots"><span></span><span></span><span></span></div><div class="mock-url">pra.dashboard / recovery-status</div></div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" width="100%">
+                <rect width="480" height="280" fill="#080814"/>
+                <rect width="480" height="38" fill="#0d0d22"/>
+                <text x="16" y="24" font-size="10" fill="#fff" font-weight="bold">PRA Dashboard — Statut de reprise</text>
+                <text x="16" y="34" font-size="7" fill="#f87171">⚡ INCIDENT ACTIF — Reprise en cours · T+02:14</text>
+                <!-- Progress bar -->
+                <rect x="12" y="48" width="456" height="32" rx="6" fill="#12122e"/>
+                <text x="24" y="62" font-size="7" fill="#fff" font-weight="bold">Progression globale de la reprise</text>
+                <rect x="24" y="66" width="360" height="8" rx="4" fill="#1e1e40"/>
+                <rect x="24" y="66" width="230" height="8" rx="4" fill="url(#rg)"/>
+                <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3730a3"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs>
+                <text x="392" y="74" font-size="7" fill="#34d399">64%</text>
+                <!-- Systems -->
+                <rect x="12" y="92" width="456" height="172" rx="6" fill="#12122e"/>
+                <text x="24" y="108" font-size="8" fill="#fff" font-weight="bold">Systèmes critiques — Plan de reprise</text>
+                <rect x="24" y="114" width="432" height="12" rx="2" fill="#0d0d1e"/>
+                <text x="30" y="123" font-size="6" fill="#818cf8">Système</text>
+                <text x="170" y="123" font-size="6" fill="#818cf8">RTO cible</text>
+                <text x="240" y="123" font-size="6" fill="#818cf8">RTO réel</text>
+                <text x="310" y="123" font-size="6" fill="#818cf8">Backup</text>
+                <text x="380" y="123" font-size="6" fill="#818cf8">Statut</text>
+                <!-- Row 1 restored -->
+                <text x="30" y="140" font-size="7" fill="#ddd">Active Directory</text>
+                <text x="170" y="140" font-size="7" fill="#aaa">30 min</text>
+                <text x="240" y="140" font-size="7" fill="#34d399">28 min ✓</text>
+                <text x="310" y="140" font-size="7" fill="#aaa">Veeam · 2h ago</text>
+                <rect x="374" y="133" width="58" height="12" rx="4" fill="#064e3b"/>
+                <text x="403" y="142" font-size="6" fill="#34d399" text-anchor="middle">✓ Opérationnel</text>
+                <!-- Row 2 in progress -->
+                <text x="30" y="158" font-size="7" fill="#ddd">ERP SAP</text>
+                <text x="170" y="158" font-size="7" fill="#aaa">2 heures</text>
+                <text x="240" y="158" font-size="7" fill="#fbbf24">1h 42min…</text>
+                <text x="310" y="158" font-size="7" fill="#aaa">Azure · 4h ago</text>
+                <rect x="374" y="151" width="58" height="12" rx="4" fill="#713f12"/>
+                <text x="403" y="160" font-size="6" fill="#fde68a" text-anchor="middle">⟳ En cours</text>
+                <!-- Row 3 waiting -->
+                <text x="30" y="176" font-size="7" fill="#ddd">Messagerie Exchange</text>
+                <text x="170" y="176" font-size="7" fill="#aaa">4 heures</text>
+                <text x="240" y="176" font-size="7" fill="#555">En attente</text>
+                <text x="310" y="176" font-size="7" fill="#aaa">M365 · 6h ago</text>
+                <rect x="374" y="169" width="58" height="12" rx="4" fill="#1e1e40"/>
+                <text x="403" y="178" font-size="6" fill="#818cf8" text-anchor="middle">⏳ Planifié</text>
+                <!-- Row 4 waiting -->
+                <text x="30" y="194" font-size="7" fill="#ddd">Serveurs fichiers</text>
+                <text x="170" y="194" font-size="7" fill="#aaa">8 heures</text>
+                <text x="240" y="194" font-size="7" fill="#555">En attente</text>
+                <text x="310" y="194" font-size="7" fill="#aaa">Veeam · 12h ago</text>
+                <rect x="374" y="187" width="58" height="12" rx="4" fill="#1e1e40"/>
+                <text x="403" y="196" font-size="6" fill="#818cf8" text-anchor="middle">⏳ Planifié</text>
+                <!-- Row 5 -->
+                <text x="30" y="212" font-size="7" fill="#ddd">Postes de travail</text>
+                <text x="170" y="212" font-size="7" fill="#aaa">24 heures</text>
+                <text x="240" y="212" font-size="7" fill="#555">Non démarré</text>
+                <text x="310" y="212" font-size="7" fill="#aaa">MDT · —</text>
+                <rect x="374" y="205" width="58" height="12" rx="4" fill="#1e1e40" opacity="0.5"/>
+                <text x="403" y="214" font-size="6" fill="#555" text-anchor="middle">◻ En attente</text>
+                <!-- Contact -->
+                <text x="24" y="254" font-size="7" fill="#555">Responsable incident : P.R.T.S. Équipe IR · +33 6 XX XX XX XX · ir@prts-cyber.fr</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="svc-cta">
+    <div class="svc-cta-inner">
+      <div class="urgency-banner">
+        <div class="urgency-dot"></div>
+        <span>Ligne d'urgence disponible 24h/24</span>
+      </div>
+      <h2>Vous êtes victime d'une attaque ?</h2>
+      <p>N'attendez pas. Chaque minute aggrave l'impact. Appelez directement notre ligne d'urgence ou envoyez un message — nous répondons immédiatement.</p>
+      <div class="svc-cta-btns">
+        <a href="contact.html" class="btn btn-primary" style="background:#dc2626;color:#fff;">
+          <span>Contacter l'équipe IR d'urgence</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="../index.html#services" class="btn btn-ghost">Voir les autres services</a>
+      </div>
+      <div class="svc-nav-other">
+        <a href="protection.html" class="svc-next-card">← Protection & Défense</a>
+        <a href="audit.html" class="svc-next-card">Technologie & Audit →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="logo-badge">P.R.T.S.</span><p>Protèger, Rechercher, <br>Traquer et Sécuriseré</p></div>
+      <div class="footer-links"><a href="../index.html#services">Services</a><a href="../pages/swm.html">SWM</a><a href="contact.html">Contact</a></div>
+      <div class="footer-copy"><p>© 2025 P.R.T.S.</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
